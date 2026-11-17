@@ -24,7 +24,9 @@ namespace KBJK_Control.Controles
             if (ClientSize.Width <= 0 || ClientSize.Height <= 0) return;
 
             using GraphicsPath caminho = CriarCaminho(ClientRectangle, Raio);
+            Region? anterior = Region;
             Region = new Region(caminho);
+            anterior?.Dispose();
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -103,6 +105,8 @@ namespace KBJK_Control.Controles
             int indice = pai.Controls.GetChildIndex(controle);
             TableLayoutPanel? layout = pai as TableLayoutPanel;
             TableLayoutPanelCellPosition posicao = layout?.GetPositionFromControl(controle) ?? default;
+            int colunas = layout?.GetColumnSpan(controle) ?? 1;
+            int linhas = layout?.GetRowSpan(controle) ?? 1;
             TabelaArredondada recipiente = new TabelaArredondada
             {
                 Name = $"{controle.Name}Arredondado",
@@ -118,7 +122,11 @@ namespace KBJK_Control.Controles
             pai.SuspendLayout();
             pai.Controls.Remove(controle);
             if (layout is not null)
+            {
                 layout.Controls.Add(recipiente, posicao.Column, posicao.Row);
+                layout.SetColumnSpan(recipiente, colunas);
+                layout.SetRowSpan(recipiente, linhas);
+            }
             else
                 pai.Controls.Add(recipiente);
 

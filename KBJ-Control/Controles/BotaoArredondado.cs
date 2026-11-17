@@ -105,8 +105,11 @@ public class BotaoArredondado : Button
             Text,
             Font,
             ClientRectangle,
-            ForeColor,
+            Enabled ? ForeColor : SystemColors.GrayText,
             TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+
+        if (Focused && ShowFocusCues)
+            ControlPaint.DrawFocusRectangle(e.Graphics, Rectangle.Inflate(ClientRectangle, -5, -5));
     }
 
     private void AtualizarRecorte()
@@ -115,7 +118,9 @@ public class BotaoArredondado : Button
             return;
 
         using var caminho = CriarCaminho(ClientRectangle);
+        Region? anterior = Region;
         Region = new Region(caminho);
+        anterior?.Dispose();
     }
 
     private GraphicsPath CriarCaminho(Rectangle area)
