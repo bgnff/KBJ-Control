@@ -210,7 +210,7 @@ namespace KBJK_Control.Telas.Principal
 
         private void btnVisitantes_Click(object sender, EventArgs e)
         {
-            AbrirTela(new ucVisitantes());
+            AbrirTela(new ucVisitantes(_usuarioId));
             SelecionarBotao(btnVisitantes);
         }
 

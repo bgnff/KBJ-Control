@@ -94,9 +94,9 @@ namespace KBJK_Control.Telas.Visitantes
             btnCadastrarVisitante.FlatAppearance.BorderSize = 0;
             btnCadastrarVisitante.FlatStyle = FlatStyle.Flat;
             btnCadastrarVisitante.ForeColor = Color.Black;
-            btnCadastrarVisitante.Location = new Point(765, 11);
+            btnCadastrarVisitante.Location = new Point(754, 14);
             btnCadastrarVisitante.Name = "btnCadastrarVisitante";
-            btnCadastrarVisitante.Size = new Size(160, 54);
+            btnCadastrarVisitante.Size = new Size(180, 40);
             btnCadastrarVisitante.TabIndex = 2;
             btnCadastrarVisitante.Text = "Cadastrar visitante";
             btnCadastrarVisitante.UseVisualStyleBackColor = false;
@@ -262,7 +262,7 @@ namespace KBJK_Control.Telas.Visitantes
             // 
             // ucVisitantes
             // 
-            AutoScaleDimensions = new SizeF(9F, 23F);
+            AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
             BackColor = Color.FromArgb(243, 246, 250);

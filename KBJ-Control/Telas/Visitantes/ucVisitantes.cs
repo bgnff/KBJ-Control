@@ -8,6 +8,7 @@ namespace KBJK_Control.Telas.Visitantes
     public partial class ucVisitantes : UserControl
     {
         private readonly VisitanteRepository _repository = new();
+        private readonly uint _usuarioId;
 
         public ucVisitantes()
         {
@@ -24,8 +25,24 @@ namespace KBJK_Control.Telas.Visitantes
             btnPesquisarVisitantes.Click += btnPesquisarVisitantes_Click;
             txtPesquisaVisitantes.KeyDown += txtPesquisaVisitantes_KeyDown;
             btnCadastrarVisitante.Click += btnCadastrarVisitante_Click;
+            dgvVisitantes.CellContentClick += SelecionarParaEntrada;
             Resize += (_, _) => AplicarBordasArredondadas();
             HandleCreated += (_, _) => AplicarBordasArredondadas();
+        }
+
+        public ucVisitantes(uint usuarioId) : this() => _usuarioId = usuarioId;
+
+        private void SelecionarParaEntrada(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex != colSelecionarEntrada.Index ||
+                dgvVisitantes.Rows[e.RowIndex].DataBoundItem is not System.Data.DataRowView visitante) return;
+            if (_usuarioId == 0)
+            {
+                MessageBox.Show("Entre no sistema para registrar uma entrada.", "Registrar entrada", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            using var tela = new KBJK_Control.Telas.Tela_RegistrarEntrada.frmRegistrarEntrada(_usuarioId, Convert.ToUInt32(visitante["visitante_id"]));
+            if (tela.ShowDialog(FindForm()) == DialogResult.OK) CarregarVisitantes();
         }
 
         private void btnCadastrarVisitante_Click(object? sender, EventArgs e)

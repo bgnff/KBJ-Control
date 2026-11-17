@@ -22,6 +22,7 @@ namespace KBJK_Control.Telas.Tela_RegistrarEntrada
         private static extern IntPtr SendMessage(IntPtr hWnd, int msg, int wParam, int lParam);
 
         private readonly uint _usuarioId;
+        private uint? _visitanteInicialId;
         public frmRegistrarEntrada()
         {
             InitializeComponent();
@@ -50,6 +51,9 @@ namespace KBJK_Control.Telas.Tela_RegistrarEntrada
             };
             Shown += (_, _) =>
             {
+                Rectangle area = Screen.FromControl(this).WorkingArea;
+                if (Height > area.Height) Height = area.Height;
+                if (Width > area.Width) Width = area.Width;
                 AtualizarLayout();
                 AplicarBordasArredondadas();
             };
@@ -70,45 +74,45 @@ namespace KBJK_Control.Telas.Tela_RegistrarEntrada
                 return;
 
             const int margem = 32;
-            const int alturaCabecalho = 84;
-            const int alturaRodape = 92;
-            const int alturaCampo = 40;
-            const int alturaBotao = 40;
+            const int alturaCabecalho = 64;
+            const int alturaRodape = 72;
+            const int alturaCampo = 36;
+            const int alturaBotao = 36;
             const int alturaRotulo = 20;
             const int espacamentoRotulo = 6;
 
             int larguraConteudo = Math.Max(300, ClientSize.Width - (margem * 2));
-            int y = alturaCabecalho + 26;
+            int y = alturaCabecalho + 14;
 
             pnlTitulo.Height = alturaCabecalho;
-            lblTitulo.Location = new Point(margem, 25);
+            lblTitulo.Location = new Point(margem, 16);
             btnFechar.Size = new Size(32, 32);
-            btnFechar.Location = new Point(ClientSize.Width - margem - btnFechar.Width, 25);
+            btnFechar.Location = new Point(ClientSize.Width - margem - btnFechar.Width, 16);
 
             lblBuscarVisitante.Location = new Point(margem, y);
             pnlCampoBusca.Location = new Point(margem, y + alturaRotulo + espacamentoRotulo);
             pnlCampoBusca.Size = new Size(larguraConteudo, alturaCampo);
             ConfigurarCampo(textBox1, pnlCampoBusca);
 
-            int tabelaY = pnlCampoBusca.Bottom + 18;
-            int alturaGrade = ClientSize.Height - alturaRodape - tabelaY - 410;
-            alturaGrade = Math.Clamp(alturaGrade, 118, 176);
+            int tabelaY = pnlCampoBusca.Bottom + 12;
+            int alturaGrade = ClientSize.Height - alturaRodape - tabelaY - 230;
+            alturaGrade = Math.Clamp(alturaGrade, 80, 176);
             pnlTabelaVisitantes.Location = new Point(margem, tabelaY);
             pnlTabelaVisitantes.Size = new Size(larguraConteudo, alturaGrade);
             dgvVisitantes.Location = new Point(1, 1);
             dgvVisitantes.Size = new Size(Math.Max(1, pnlTabelaVisitantes.Width - 2), Math.Max(1, pnlTabelaVisitantes.Height - 2));
 
-            pnlBotaoCadastrar.Location = new Point(margem, pnlTabelaVisitantes.Bottom + 18);
+            pnlBotaoCadastrar.Location = new Point(margem, pnlTabelaVisitantes.Bottom + 12);
             pnlBotaoCadastrar.Size = new Size(218, alturaBotao);
 
-            y = pnlBotaoCadastrar.Bottom + 26;
-            OrganizarCampo(lblEmpresa, pnlCampoEmpresa, txtEmpresa, y, larguraConteudo, alturaCampo, alturaRotulo, espacamentoRotulo);
-            y = pnlCampoEmpresa.Bottom + 16;
-            OrganizarCampo(lblPessoaSetor, pnlCampoDestino, txtPessoaSetorVisitado, y, larguraConteudo, alturaCampo, alturaRotulo, espacamentoRotulo);
-            y = pnlCampoDestino.Bottom + 16;
-            OrganizarCampo(lblCategoria, pnlCampoCategoria, cmbMotivo, y, larguraConteudo, alturaCampo, alturaRotulo, espacamentoRotulo);
-            y = pnlCampoCategoria.Bottom + 16;
-            OrganizarCampo(lblMotivo, pnlCampoObservacoes, txtMotivo, y, larguraConteudo, alturaCampo, alturaRotulo, espacamentoRotulo);
+            y = pnlBotaoCadastrar.Bottom + 14;
+            int larguraColuna = (larguraConteudo - 16) / 2;
+            int direita = margem + larguraColuna + 16;
+            OrganizarCampo(lblEmpresa, pnlCampoEmpresa, txtEmpresa, margem, y, larguraColuna, alturaCampo, alturaRotulo, espacamentoRotulo);
+            OrganizarCampo(lblPessoaSetor, pnlCampoDestino, txtPessoaSetorVisitado, direita, y, larguraColuna, alturaCampo, alturaRotulo, espacamentoRotulo);
+            y = pnlCampoEmpresa.Bottom + 12;
+            OrganizarCampo(lblCategoria, pnlCampoCategoria, cmbMotivo, margem, y, larguraColuna, alturaCampo, alturaRotulo, espacamentoRotulo);
+            OrganizarCampo(lblMotivo, pnlCampoObservacoes, txtMotivo, direita, y, larguraColuna, alturaCampo, alturaRotulo, espacamentoRotulo);
 
             pnlRodape.Height = alturaRodape;
             pnlBotaoCancelar.BackColor = pnlRodape.BackColor;
@@ -123,12 +127,13 @@ namespace KBJK_Control.Telas.Tela_RegistrarEntrada
             pnlBotaoConfirmar.Location = new Point(ClientSize.Width - margem - larguraConfirmar, botoesY);
             pnlBotaoCancelar.Size = new Size(larguraCancelar, alturaBotao);
             pnlBotaoCancelar.Location = new Point(pnlBotaoConfirmar.Left - distanciaBotoes - larguraCancelar, botoesY);
+            lblAvisoAutomatico.Visible = lblAvisoAutomatico.Right + 12 < pnlBotaoCancelar.Left;
         }
 
-        private static void OrganizarCampo(Label rotulo, Control painel, TextBox campo, int y, int largura, int altura, int alturaRotulo, int espacamento)
+        private static void OrganizarCampo(Label rotulo, Control painel, TextBox campo, int x, int y, int largura, int altura, int alturaRotulo, int espacamento)
         {
-            rotulo.Location = new Point(32, y);
-            painel.Location = new Point(32, y + alturaRotulo + espacamento);
+            rotulo.Location = new Point(x, y);
+            painel.Location = new Point(x, y + alturaRotulo + espacamento);
             painel.Size = new Size(largura, altura);
             ConfigurarCampo(campo, painel);
         }
@@ -142,10 +147,10 @@ namespace KBJK_Control.Telas.Tela_RegistrarEntrada
             campo.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         }
 
-        private static void OrganizarCampo(Label rotulo, Control painel, ComboBox campo, int y, int largura, int altura, int alturaRotulo, int espacamento)
+        private static void OrganizarCampo(Label rotulo, Control painel, ComboBox campo, int x, int y, int largura, int altura, int alturaRotulo, int espacamento)
         {
-            rotulo.Location = new Point(32, y);
-            painel.Location = new Point(32, y + alturaRotulo + espacamento);
+            rotulo.Location = new Point(x, y);
+            painel.Location = new Point(x, y + alturaRotulo + espacamento);
             painel.Size = new Size(largura, altura);
             campo.Location = new Point(8, 6);
             campo.Size = new Size(Math.Max(1, painel.Width - 16), 28);
@@ -178,13 +183,29 @@ namespace KBJK_Control.Telas.Tela_RegistrarEntrada
 
         public frmRegistrarEntrada(uint usuarioId) : this() => _usuarioId = usuarioId;
 
+        public frmRegistrarEntrada(uint usuarioId, uint visitanteId) : this(usuarioId) => _visitanteInicialId = visitanteId;
+
         private void CarregarVisitantes()
         {
             try
             {
                 dgvVisitantes.DataSource = new VisitanteRepository().Listar(textBox1.Text);
                 dgvVisitantes.Columns["visitante_id"].Visible = false;
+                dgvVisitantes.Columns["nome_completo"].HeaderText = "Visitante";
+                dgvVisitantes.Columns["documento"].HeaderText = "Documento";
+                dgvVisitantes.Columns["empresa_origem"].HeaderText = "Última empresa";
                 dgvVisitantes.ClearSelection();
+                if (_visitanteInicialId.HasValue)
+                {
+                    foreach (DataGridViewRow linha in dgvVisitantes.Rows)
+                    {
+                        if (Convert.ToUInt32(linha.Cells["visitante_id"].Value) != _visitanteInicialId.Value) continue;
+                        linha.Selected = true;
+                        dgvVisitantes.CurrentCell = linha.Cells.Cast<DataGridViewCell>().First(c => c.Visible);
+                        break;
+                    }
+                    _visitanteInicialId = null;
+                }
             }
             catch (MySqlConnector.MySqlException)
             {

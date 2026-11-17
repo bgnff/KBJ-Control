@@ -449,7 +449,7 @@ namespace KBJK_Control.Telas.Tela_RegistrarEntrada
             Margin = new Padding(3, 4, 3, 4);
             MaximizeBox = false;
             MinimizeBox = false;
-            MinimumSize = new Size(760, 820);
+            MinimumSize = new Size(640, 580);
             Name = "frmRegistrarEntrada";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Registrar entrada";
