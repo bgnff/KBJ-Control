@@ -65,7 +65,7 @@ namespace KBJK_Control.Telas.Historico
 
         private void DesenharSituacao(object? sender, DataGridViewCellPaintingEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex != colSituacao.Index)
+            if (e.RowIndex < 0 || e.ColumnIndex != colSituacao.Index || e.CellStyle?.Font is null || e.Graphics is null)
                 return;
 
             e.Paint(e.CellBounds, DataGridViewPaintParts.All & ~DataGridViewPaintParts.ContentForeground);

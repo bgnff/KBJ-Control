@@ -72,7 +72,7 @@ namespace KBJK_Control.Telas.Visitantes
                 .DefaultCellStyle.NullValue = "—";
         }
 
-        private void ucVisitantes_Load(object sender, EventArgs e)
+        private void ucVisitantes_Load(object? sender, EventArgs e)
         {
             CarregarVisitantes();
         }
@@ -101,13 +101,13 @@ namespace KBJK_Control.Telas.Visitantes
         }
 
         private void btnPesquisarVisitantes_Click(
-            object sender, EventArgs e)
+            object? sender, EventArgs e)
         {
             CarregarVisitantes();
         }
 
         private void txtPesquisaVisitantes_KeyDown(
-            object sender, KeyEventArgs e)
+            object? sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {

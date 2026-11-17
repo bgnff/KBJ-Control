@@ -155,7 +155,7 @@ namespace KBJK_Control.Telas.Dashboard
 
         private void dgvVisitasHoje_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+            if (e.RowIndex < 0 || e.ColumnIndex < 0 || e.CellStyle is null)
                 return;
 
             if (dgvVisitasHoje.Columns[e.ColumnIndex].Name != "colSituacao")
