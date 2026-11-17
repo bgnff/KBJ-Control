@@ -1,4 +1,4 @@
-﻿namespace KBJK_Control.Telas.Recepcao
+namespace KBJK_Control.Telas.Recepcao
 {
     partial class ucRecepcao
     {
@@ -90,7 +90,7 @@
             // btnREntrada
             // 
             btnREntrada.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnREntrada.BackColor = Color.FromArgb(212, 165, 30);
+            btnREntrada.BackColor = Color.FromArgb(232, 185, 63);
             btnREntrada.Cursor = Cursors.Hand;
             btnREntrada.FlatAppearance.BorderSize = 0;
             btnREntrada.FlatStyle = FlatStyle.Flat;
@@ -264,7 +264,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(244, 245, 247);
+            BackColor = Color.FromArgb(243, 246, 250);
             Controls.Add(tlpRecepcao);
             Font = new Font("Segoe UI", 10F);
             Name = "ucRecepcao";

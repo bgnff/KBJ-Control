@@ -1,4 +1,4 @@
-﻿namespace KBJK_Control.Telas.Dashboard
+namespace KBJK_Control.Telas.Dashboard
 {
     partial class ucDashboard
     {
@@ -121,7 +121,7 @@
             // btnRegistrarEntrada
             // 
             btnRegistrarEntrada.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnRegistrarEntrada.BackColor = Color.FromArgb(212, 165, 30);
+            btnRegistrarEntrada.BackColor = Color.FromArgb(232, 185, 63);
             btnRegistrarEntrada.Cursor = Cursors.Hand;
             btnRegistrarEntrada.FlatAppearance.BorderSize = 0;
             btnRegistrarEntrada.FlatStyle = FlatStyle.Flat;
@@ -441,7 +441,7 @@
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            BackColor = Color.FromArgb(244, 245, 247);
+            BackColor = Color.FromArgb(243, 246, 250);
             Controls.Add(tlpDashboard);
             Font = new Font("Segoe UI", 10F);
             Margin = new Padding(0);

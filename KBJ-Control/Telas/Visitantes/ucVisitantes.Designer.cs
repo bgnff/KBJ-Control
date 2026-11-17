@@ -1,4 +1,4 @@
-﻿namespace KBJK_Control.Telas.Visitantes
+namespace KBJK_Control.Telas.Visitantes
 {
     partial class ucVisitantes
     {
@@ -89,7 +89,7 @@
             // btnCadastrarVisitante
             // 
             btnCadastrarVisitante.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnCadastrarVisitante.BackColor = Color.FromArgb(212, 165, 30);
+            btnCadastrarVisitante.BackColor = Color.FromArgb(232, 185, 63);
             btnCadastrarVisitante.Cursor = Cursors.Hand;
             btnCadastrarVisitante.FlatAppearance.BorderSize = 0;
             btnCadastrarVisitante.FlatStyle = FlatStyle.Flat;
@@ -135,9 +135,9 @@
             // 
             // btnPesquisarVisitantes
             // 
-            btnPesquisarVisitantes.BackColor = Color.FromArgb(212, 165, 30);
+            btnPesquisarVisitantes.BackColor = Color.FromArgb(232, 185, 63);
             btnPesquisarVisitantes.Cursor = Cursors.Hand;
-            btnPesquisarVisitantes.FlatAppearance.BorderColor = Color.FromArgb(212, 165, 30);
+            btnPesquisarVisitantes.FlatAppearance.BorderColor = Color.FromArgb(232, 185, 63);
             btnPesquisarVisitantes.FlatStyle = FlatStyle.Flat;
             btnPesquisarVisitantes.ForeColor = Color.FromArgb(48, 55, 65);
             btnPesquisarVisitantes.Location = new Point(362, 3);
@@ -265,7 +265,7 @@
             AutoScaleDimensions = new SizeF(9F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            BackColor = Color.FromArgb(244, 245, 247);
+            BackColor = Color.FromArgb(243, 246, 250);
             Controls.Add(tlpVisitantes);
             Font = new Font("Segoe UI", 10F);
             Name = "ucVisitantes";
