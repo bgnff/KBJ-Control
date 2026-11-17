@@ -30,6 +30,7 @@ namespace KBJK_Control.Telas.Historico
             Load += (_, _) => { if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime) Carregar(); };
             btnFiltrarHistorico.Click += (_, _) => Carregar();
             btnLimparFiltros.Click += LimparFiltros;
+            btnExportarHistorico.Click += ExportarHistorico;
             txtPesquisaHistorico.KeyDown += (_, e) =>
             {
                 if (e.KeyCode != Keys.Enter) return;
@@ -42,6 +43,37 @@ namespace KBJK_Control.Telas.Historico
             dgvHistorico.CellPainting += DesenharSituacao;
             Resize += (_, _) => AplicarBordasArredondadas();
             HandleCreated += (_, _) => AplicarBordasArredondadas();
+        }
+
+        private void ExportarHistorico(object? sender, EventArgs e)
+        {
+            if (dgvHistorico.DataSource is not DataTable dados || dados.Rows.Count == 0)
+            {
+                MessageBox.Show("Não há visitas para exportar com os filtros atuais.", "Exportar histórico", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            using var dialogo = new SaveFileDialog { Filter = "Arquivo CSV (*.csv)|*.csv", FileName = "historico-visitas.csv", AddExtension = true, DefaultExt = "csv" };
+            if (dialogo.ShowDialog(FindForm()) != DialogResult.OK) return;
+            string[] campos = { "visitante", "documento", "empresa_origem", "destino", "data_entrada", "data_saida", "situacao", "motivo_visita", "observacoes" };
+            try
+            {
+                using var arquivo = new System.IO.StreamWriter(dialogo.FileName, false, new System.Text.UTF8Encoding(true));
+                arquivo.WriteLine(string.Join(";", campos.Select(CampoCsv)));
+                foreach (DataRow linha in dados.Rows)
+                    arquivo.WriteLine(string.Join(";", campos.Select(c => CampoCsv(Convert.ToString(linha[c]) ?? ""))));
+                MessageBox.Show("Histórico exportado com sucesso.", "Exportar histórico", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                MessageBox.Show("Não foi possível salvar o arquivo. Verifique o local e tente novamente.", "Exportar histórico", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static string CampoCsv(string valor)
+        {
+            if (valor.TrimStart().StartsWith('=') || valor.TrimStart().StartsWith('+') || valor.TrimStart().StartsWith('-') || valor.TrimStart().StartsWith('@'))
+                valor = "'" + valor;
+            return "\"" + valor.Replace("\"", "\"\"") + "\"";
         }
 
         private void LimparFiltros(object? sender, EventArgs e)

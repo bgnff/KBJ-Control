@@ -144,7 +144,7 @@ namespace KBJK_Control.Telas.Recepcao
             txtPesquisa.ForeColor = Color.FromArgb(48, 55, 65);
             txtPesquisa.Location = new Point(3, 14);
             txtPesquisa.Name = "txtPesquisa";
-            txtPesquisa.PlaceholderText = "Pesquise por nome ou documento";
+            txtPesquisa.PlaceholderText = "Nome, documento, empresa ou destino";
             txtPesquisa.Size = new Size(340, 25);
             txtPesquisa.TabIndex = 0;
             txtPesquisa.TextChanged += txtPesquisa_TextChanged;

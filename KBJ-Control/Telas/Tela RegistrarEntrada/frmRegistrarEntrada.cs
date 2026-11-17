@@ -240,7 +240,19 @@ namespace KBJK_Control.Telas.Tela_RegistrarEntrada
             }
             catch (MySqlConnector.MySqlException ex) when (ex.Number == 1062)
             {
-                MessageBox.Show("Este visitante já possui uma visita em andamento.", "Entrada", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                string descricao = "Este visitante já possui uma visita em andamento.";
+                try
+                {
+                    using var conexao = ConexaoBD.ObterConexao();
+                    using var comando = conexao.CreateCommand();
+                    comando.CommandText = "SELECT destino, data_entrada FROM visitas WHERE visitante_id = @visitante AND data_saida IS NULL LIMIT 1";
+                    comando.Parameters.AddWithValue("@visitante", Convert.ToUInt32(dgvVisitantes.SelectedRows[0].Cells["visitante_id"].Value));
+                    conexao.Open();
+                    using var leitor = comando.ExecuteReader();
+                    if (leitor.Read()) descricao += $"\n\nDestino: {leitor.GetString(0)}\nEntrada: {leitor.GetDateTime(1):dd/MM/yyyy HH:mm}";
+                }
+                catch (MySqlConnector.MySqlException) { }
+                MessageBox.Show(descricao, "Visita em andamento", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (MySqlConnector.MySqlException)
             {

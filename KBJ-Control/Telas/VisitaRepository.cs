@@ -11,7 +11,8 @@ public class VisitaRepository
                    vi.data_entrada, vi.data_saida, vi.motivo_visita, vi.observacoes,
                    CASE WHEN vi.data_saida IS NULL THEN 'Em andamento' ELSE 'Encerrada' END AS situacao
             FROM visitas vi JOIN visitantes v ON v.visitante_id = vi.visitante_id
-            WHERE (@busca = '' OR CONCAT_WS(' ', v.nome, v.sobrenome) LIKE @termo OR v.codigo_legal LIKE @termo)
+            WHERE (@busca = '' OR CONCAT_WS(' ', v.nome, v.sobrenome) LIKE @termo OR v.codigo_legal LIKE @termo
+                   OR vi.empresa_origem LIKE @termo OR vi.destino LIKE @termo)
               AND (@inicio IS NULL OR vi.data_entrada >= @inicio)
               AND (@fim IS NULL OR vi.data_entrada < @fim)
               AND (@situacao IS NULL OR vi.status_visita = @situacao)

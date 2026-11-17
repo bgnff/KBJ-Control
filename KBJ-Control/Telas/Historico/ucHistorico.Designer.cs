@@ -34,6 +34,7 @@ namespace KBJK_Control.Telas.Historico
             pnlCabecalhoHistorico = new Panel();
             lblDescricaoHistorico = new Label();
             lblTituloHistorico = new Label();
+            btnExportarHistorico = new Button();
             tlpFiltrosHistorico = new TableLayoutPanel();
             lblPesquisaHistorico = new Label();
             lblDataInicial = new Label();
@@ -87,12 +88,27 @@ namespace KBJK_Control.Telas.Historico
             // 
             pnlCabecalhoHistorico.Controls.Add(lblDescricaoHistorico);
             pnlCabecalhoHistorico.Controls.Add(lblTituloHistorico);
+            pnlCabecalhoHistorico.Controls.Add(btnExportarHistorico);
             pnlCabecalhoHistorico.Dock = DockStyle.Fill;
             pnlCabecalhoHistorico.Location = new Point(24, 24);
             pnlCabecalhoHistorico.Margin = new Padding(0);
             pnlCabecalhoHistorico.Name = "pnlCabecalhoHistorico";
             pnlCabecalhoHistorico.Size = new Size(952, 72);
             pnlCabecalhoHistorico.TabIndex = 0;
+            //
+            // btnExportarHistorico
+            //
+            btnExportarHistorico.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnExportarHistorico.BackColor = Color.White;
+            btnExportarHistorico.Cursor = Cursors.Hand;
+            btnExportarHistorico.FlatAppearance.BorderColor = Color.FromArgb(218, 226, 236);
+            btnExportarHistorico.FlatStyle = FlatStyle.Flat;
+            btnExportarHistorico.Location = new Point(802, 12);
+            btnExportarHistorico.Name = "btnExportarHistorico";
+            btnExportarHistorico.Size = new Size(150, 38);
+            btnExportarHistorico.TabIndex = 2;
+            btnExportarHistorico.Text = "Exportar CSV";
+            btnExportarHistorico.UseVisualStyleBackColor = false;
             // 
             // lblDescricaoHistorico
             // 
@@ -152,7 +168,7 @@ namespace KBJK_Control.Telas.Historico
             lblPesquisaHistorico.Name = "lblPesquisaHistorico";
             lblPesquisaHistorico.Size = new Size(140, 19);
             lblPesquisaHistorico.TabIndex = 0;
-            lblPesquisaHistorico.Text = "Nome ou documento";
+            lblPesquisaHistorico.Text = "Nome, documento, empresa ou destino";
             // 
             // lblDataInicial
             // 
@@ -406,6 +422,7 @@ namespace KBJK_Control.Telas.Historico
         private Panel pnlCabecalhoHistorico;
         private Label lblDescricaoHistorico;
         private Label lblTituloHistorico;
+        private Button btnExportarHistorico;
         private TableLayoutPanel tlpFiltrosHistorico;
         private Label lblPesquisaHistorico;
         private Label lblDataInicial;
