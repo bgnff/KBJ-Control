@@ -33,9 +33,23 @@ namespace KBJK_Control.Telas.Principal
 
             ConfigurarIcones();
             CarregarPerfilUsuario();
+            ConfigurarAcessoAdministrativo();
             AnimacaoUI.AnimarAbertura(this);
             AbrirTela(new ucDashboard(usuarioId));
             SelecionarBotao(btnDashboard);
+        }
+
+        private void ConfigurarAcessoAdministrativo()
+        {
+            if (_usuarioId == 0 || System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime) return;
+            try { btnPerfis.Visible = new UsuarioRepository().EhAdministrador(_usuarioId); }
+            catch (MySqlConnector.MySqlException) { btnPerfis.Visible = false; }
+        }
+
+        private void btnPerfis_Click(object? sender, EventArgs e)
+        {
+            using var tela = new KBJK_Control.Telas.Administracao.FrmPerfis(_usuarioId);
+            tela.ShowDialog(this);
         }
 
         private void AbrirTela(UserControl tela)

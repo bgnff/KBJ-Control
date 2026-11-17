@@ -2,6 +2,21 @@
 using System;
 public class UsuarioRepository
 {
+    public bool EhAdministrador(uint usuarioId)
+    {
+        const string sql = """
+            SELECT EXISTS(SELECT 1 FROM usuarios u
+              JOIN usuarios_funcoes uf ON uf.usuario_id = u.usuario_id
+              JOIN funcoes f ON f.funcao_id = uf.funcao_id
+              WHERE u.usuario_id = @id AND u.status_ativo = 'ATIVA' AND f.nome = 'ADMINISTRADOR')
+            """;
+        using var conexao = ConexaoBD.ObterConexao();
+        using var comando = new MySqlCommand(sql, conexao);
+        comando.Parameters.AddWithValue("@id", usuarioId);
+        conexao.Open();
+        return Convert.ToBoolean(comando.ExecuteScalar());
+    }
+
     public (bool PossuiFuncionario, string NomeExibicao, string NomeUsuario) ObterPerfil(uint usuarioId)
     {
         const string query = """

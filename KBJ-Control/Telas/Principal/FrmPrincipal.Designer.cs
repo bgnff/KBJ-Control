@@ -40,6 +40,7 @@
             btnVisitantes = new Button();
             btnRecepcao = new Button();
             btnDashboard = new Button();
+            btnPerfis = new Button();
             tlpUsuario = new TableLayoutPanel();
             lblNomeUsuario = new Label();
             lblLoginUsuario = new Label();
@@ -148,12 +149,14 @@
             tlpNavegacao.Controls.Add(btnVisitantes, 0, 2);
             tlpNavegacao.Controls.Add(btnRecepcao, 0, 1);
             tlpNavegacao.Controls.Add(btnDashboard, 0, 0);
+            tlpNavegacao.Controls.Add(btnPerfis, 0, 4);
             tlpNavegacao.Dock = DockStyle.Fill;
             tlpNavegacao.Location = new Point(0, 168);
             tlpNavegacao.Margin = new Padding(0);
             tlpNavegacao.Name = "tlpNavegacao";
             tlpNavegacao.Padding = new Padding(12, 0, 12, 0);
-            tlpNavegacao.RowCount = 5;
+            tlpNavegacao.RowCount = 6;
+            tlpNavegacao.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
             tlpNavegacao.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
             tlpNavegacao.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
             tlpNavegacao.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
@@ -161,6 +164,20 @@
             tlpNavegacao.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpNavegacao.Size = new Size(200, 391);
             tlpNavegacao.TabIndex = 1;
+            // btnPerfis
+            btnPerfis.BackColor = Color.FromArgb(20, 34, 55);
+            btnPerfis.Cursor = Cursors.Hand;
+            btnPerfis.Dock = DockStyle.Fill;
+            btnPerfis.FlatAppearance.BorderSize = 0;
+            btnPerfis.FlatStyle = FlatStyle.Flat;
+            btnPerfis.ForeColor = Color.White;
+            btnPerfis.Margin = new Padding(0, 4, 0, 4);
+            btnPerfis.Name = "btnPerfis";
+            btnPerfis.Text = "  Perfis de acesso";
+            btnPerfis.TextAlign = ContentAlignment.MiddleLeft;
+            btnPerfis.Visible = false;
+            btnPerfis.UseVisualStyleBackColor = false;
+            btnPerfis.Click += btnPerfis_Click;
             // 
             // btnHistorico
             // 
@@ -347,6 +364,7 @@
         private Button btnVisitantes;
         private Button btnRecepcao;
         private Button btnDashboard;
+        private Button btnPerfis;
         private TableLayoutPanel tlpUsuario;
         private Label lblNomeUsuario;
         private Label lblLoginUsuario;
