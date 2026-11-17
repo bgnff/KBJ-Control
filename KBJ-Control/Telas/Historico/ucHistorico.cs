@@ -7,6 +7,7 @@ namespace KBJK_Control.Telas.Historico
     public partial class ucHistorico : UserControl
     {
         private readonly VisitaRepository _repository = new();
+        private bool _atualizandoFiltros;
         public ucHistorico()
         {
             InitializeComponent();
@@ -45,22 +46,30 @@ namespace KBJK_Control.Telas.Historico
 
         private void LimparFiltros(object? sender, EventArgs e)
         {
-            txtPesquisaHistorico.Clear();
-            dtpDataInicial.Value = DateTime.Today.AddDays(-30);
-            dtpDataFinal.Value = DateTime.Today;
-            cmbSituacaoHistorico.SelectedIndex = 0;
+            _atualizandoFiltros = true;
+            try
+            {
+                txtPesquisaHistorico.Clear();
+                dtpDataInicial.Value = DateTime.Today.AddDays(-30);
+                dtpDataFinal.Value = DateTime.Today;
+                cmbSituacaoHistorico.SelectedIndex = 0;
+            }
+            finally { _atualizandoFiltros = false; }
             Carregar();
         }
 
         private void AtualizarFiltroAutomatico()
         {
-            if (IsHandleCreated)
+            if (IsHandleCreated && !_atualizandoFiltros && dtpDataInicial.Value.Date <= dtpDataFinal.Value.Date)
                 Carregar();
         }
 
         private void AplicarBordasArredondadas()
         {
+            if (tlpFiltrosHistorico.ClientSize.Width < 24 || tlpFiltrosHistorico.ClientSize.Height < 24) return;
+            Region? anterior = tlpFiltrosHistorico.Region;
             tlpFiltrosHistorico.Region = CriarRegiaoArredondada(tlpFiltrosHistorico.ClientRectangle, 12);
+            anterior?.Dispose();
         }
 
         private void DesenharSituacao(object? sender, DataGridViewCellPaintingEventArgs e)
@@ -77,8 +86,11 @@ namespace KBJK_Control.Telas.Historico
             Rectangle selo = new Rectangle(e.CellBounds.X + 10, e.CellBounds.Y + Math.Max(4, (e.CellBounds.Height - 26) / 2), tamanho.Width + 16, 26);
             using GraphicsPath caminho = CriarCaminhoArredondado(selo, 13);
             using SolidBrush pincel = new SolidBrush(fundo);
+            GraphicsState estado = e.Graphics.Save();
+            e.Graphics.SetClip(e.CellBounds);
             e.Graphics.FillPath(pincel, caminho);
             TextRenderer.DrawText(e.Graphics, texto, e.CellStyle.Font, new Point(selo.X + 8, selo.Y + 5), fonte);
+            e.Graphics.Restore(estado);
             e.Handled = true;
         }
 

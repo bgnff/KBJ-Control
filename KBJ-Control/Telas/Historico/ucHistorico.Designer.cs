@@ -1,4 +1,4 @@
-﻿namespace KBJK_Control.Telas.Historico
+namespace KBJK_Control.Telas.Historico
 {
     partial class ucHistorico
     {
@@ -77,7 +77,7 @@
             tlpHistorico.Padding = new Padding(24);
             tlpHistorico.RowCount = 4;
             tlpHistorico.RowStyles.Add(new RowStyle(SizeType.Absolute, 72F));
-            tlpHistorico.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
+            tlpHistorico.RowStyles.Add(new RowStyle(SizeType.Absolute, 158F));
             tlpHistorico.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpHistorico.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
             tlpHistorico.Size = new Size(1000, 700);
@@ -117,13 +117,13 @@
             // 
             // tlpFiltrosHistorico
             // 
-            tlpFiltrosHistorico.ColumnCount = 6;
-            tlpFiltrosHistorico.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tlpFiltrosHistorico.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 165F));
-            tlpFiltrosHistorico.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 165F));
-            tlpFiltrosHistorico.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150F));
-            tlpFiltrosHistorico.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 140F));
-            tlpFiltrosHistorico.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120F));
+            tlpFiltrosHistorico.BackColor = Color.White;
+            tlpFiltrosHistorico.Padding = new Padding(16, 12, 16, 12);
+            tlpFiltrosHistorico.ColumnCount = 4;
+            tlpFiltrosHistorico.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35F));
+            tlpFiltrosHistorico.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            tlpFiltrosHistorico.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            tlpFiltrosHistorico.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             tlpFiltrosHistorico.Controls.Add(lblPesquisaHistorico, 0, 0);
             tlpFiltrosHistorico.Controls.Add(lblDataInicial, 1, 0);
             tlpFiltrosHistorico.Controls.Add(lblDataFinal, 2, 0);
@@ -132,15 +132,16 @@
             tlpFiltrosHistorico.Controls.Add(dtpDataInicial, 1, 1);
             tlpFiltrosHistorico.Controls.Add(dtpDataFinal, 2, 1);
             tlpFiltrosHistorico.Controls.Add(cmbSituacaoHistorico, 3, 1);
-            tlpFiltrosHistorico.Controls.Add(btnFiltrarHistorico, 5, 1);
-            tlpFiltrosHistorico.Controls.Add(btnLimparFiltros, 4, 1);
+            tlpFiltrosHistorico.Controls.Add(btnLimparFiltros, 2, 2);
+            tlpFiltrosHistorico.Controls.Add(btnFiltrarHistorico, 3, 2);
             tlpFiltrosHistorico.Dock = DockStyle.Fill;
             tlpFiltrosHistorico.Location = new Point(24, 96);
             tlpFiltrosHistorico.Margin = new Padding(0);
             tlpFiltrosHistorico.Name = "tlpFiltrosHistorico";
-            tlpFiltrosHistorico.RowCount = 2;
-            tlpFiltrosHistorico.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
-            tlpFiltrosHistorico.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tlpFiltrosHistorico.RowCount = 3;
+            tlpFiltrosHistorico.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
+            tlpFiltrosHistorico.RowStyles.Add(new RowStyle(SizeType.Absolute, 39F));
+            tlpFiltrosHistorico.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
             tlpFiltrosHistorico.Size = new Size(952, 100);
             tlpFiltrosHistorico.TabIndex = 1;
             // 
@@ -182,6 +183,7 @@
             // 
             // txtPesquisaHistorico
             // 
+            txtPesquisaHistorico.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtPesquisaHistorico.BorderStyle = BorderStyle.FixedSingle;
             txtPesquisaHistorico.Location = new Point(3, 36);
             txtPesquisaHistorico.Margin = new Padding(3, 6, 12, 0);
@@ -225,14 +227,14 @@
             // 
             // btnFiltrarHistorico
             // 
-            btnFiltrarHistorico.Dock = DockStyle.Fill;
-            btnFiltrarHistorico.BackColor = Color.FromArgb(212, 165, 30);
+            btnFiltrarHistorico.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            btnFiltrarHistorico.BackColor = Color.FromArgb(232, 185, 63);
             btnFiltrarHistorico.Cursor = Cursors.Hand;
             btnFiltrarHistorico.FlatAppearance.BorderSize = 0;
             btnFiltrarHistorico.FlatStyle = FlatStyle.Flat;
             btnFiltrarHistorico.ForeColor = Color.FromArgb(48, 55, 65);
             btnFiltrarHistorico.Location = new Point(0, 36);
-            btnFiltrarHistorico.Margin = new Padding(0, 6, 0, 0);
+            btnFiltrarHistorico.Margin = new Padding(3, 4, 0, 0);
             btnFiltrarHistorico.Name = "btnFiltrarHistorico";
             btnFiltrarHistorico.Raio = 10;
             btnFiltrarHistorico.Size = new Size(120, 40);
@@ -242,7 +244,7 @@
             //
             // btnLimparFiltros
             //
-            btnLimparFiltros.Dock = DockStyle.Fill;
+            btnLimparFiltros.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             btnLimparFiltros.BackColor = Color.White;
             btnLimparFiltros.Cursor = Cursors.Hand;
             btnLimparFiltros.FlatAppearance.BorderColor = Color.FromArgb(212, 217, 223);
@@ -250,7 +252,7 @@
             btnLimparFiltros.FlatStyle = FlatStyle.Flat;
             btnLimparFiltros.ForeColor = Color.FromArgb(48, 55, 65);
             btnLimparFiltros.Location = new Point(0, 36);
-            btnLimparFiltros.Margin = new Padding(0, 6, 10, 0);
+            btnLimparFiltros.Margin = new Padding(3, 4, 12, 0);
             btnLimparFiltros.Name = "btnLimparFiltros";
             btnLimparFiltros.Raio = 10;
             btnLimparFiltros.Size = new Size(130, 40);
@@ -302,7 +304,8 @@
             dgvHistorico.Name = "dgvHistorico";
             dgvHistorico.ReadOnly = true;
             dgvHistorico.RowHeadersVisible = false;
-            dgvHistorico.RowTemplate.Height = 36;
+            dgvHistorico.RowTemplate.Height = 44;
+            dgvHistorico.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 249, 252);
             dgvHistorico.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvHistorico.Size = new Size(952, 444);
             dgvHistorico.TabIndex = 2;
@@ -353,12 +356,14 @@
             // colSituacao
             // 
             colSituacao.HeaderText = "Situação";
+            colSituacao.MinimumWidth = 130;
             colSituacao.Name = "colSituacao";
             colSituacao.ReadOnly = true;
             // 
             // colDetalhes
             // 
             colDetalhes.HeaderText = "Ação";
+            colDetalhes.MinimumWidth = 110;
             colDetalhes.Name = "colDetalhes";
             colDetalhes.ReadOnly = true;
             colDetalhes.Text = "Ver detalhes";
@@ -380,7 +385,7 @@
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            BackColor = Color.FromArgb(244, 245, 247);
+            BackColor = Color.FromArgb(243, 246, 250);
             Controls.Add(tlpHistorico);
             Font = new Font("Segoe UI", 10F);
             Name = "ucHistorico";
