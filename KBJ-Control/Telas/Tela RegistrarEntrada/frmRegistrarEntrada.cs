@@ -224,16 +224,22 @@ namespace KBJK_Control.Telas.Tela_RegistrarEntrada
             try
             {
                 using var conexao = ConexaoBD.ObterConexao();
+                conexao.Open();
+                using var transacao = conexao.BeginTransaction();
                 using var comando = conexao.CreateCommand();
-                comando.CommandText = "INSERT INTO visitas (visitante_id, empresa_origem, destino, usuario_entrada_id, motivo_visita, observacoes) VALUES (@visitante, @empresa, @destino, @usuario, @motivo, @observacoes)";
+                comando.Transaction = transacao;
+                comando.CommandText = "INSERT INTO visitas (visitante_id, empresa_origem, destino, usuario_entrada_id, motivo_visita, observacoes) VALUES (@visitante, @empresa, @destino, @usuario, @motivo, @observacoes); SELECT LAST_INSERT_ID();";
                 comando.Parameters.AddWithValue("@visitante", Convert.ToUInt32(dgvVisitantes.SelectedRows[0].Cells["visitante_id"].Value));
                 comando.Parameters.AddWithValue("@empresa", string.IsNullOrWhiteSpace(txtEmpresa.Text) ? DBNull.Value : txtEmpresa.Text.Trim());
                 comando.Parameters.AddWithValue("@destino", txtPessoaSetorVisitado.Text.Trim());
                 comando.Parameters.AddWithValue("@usuario", _usuarioId);
                 comando.Parameters.AddWithValue("@motivo", motivo);
                 comando.Parameters.AddWithValue("@observacoes", string.IsNullOrWhiteSpace(txtMotivo.Text) ? DBNull.Value : txtMotivo.Text.Trim());
-                conexao.Open();
+                uint visitaId = Convert.ToUInt32(comando.ExecuteScalar());
+                comando.CommandText = "INSERT INTO logs_auditoria (usuario_id, acao, recurso) VALUES (@usuario, 'REGISTRAR_ENTRADA', @recurso)";
+                comando.Parameters.AddWithValue("@recurso", $"visitas/{visitaId}");
                 comando.ExecuteNonQuery();
+                transacao.Commit();
                 MessageBox.Show("Entrada registrada com sucesso.", "Entrada", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 DialogResult = DialogResult.OK;
                 Close();

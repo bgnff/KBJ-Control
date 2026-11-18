@@ -22,4 +22,9 @@ public partial class FrmPerfis : Form
         try { new PerfisRepository().Definir(_operadorId, Convert.ToUInt32(linha["usuario_id"]), cmbPerfil.SelectedIndex == 1); Carregar(); }
         catch (Exception ex) when (ex is UnauthorizedAccessException or InvalidOperationException or MySqlConnector.MySqlException) { MessageBox.Show(ex is InvalidOperationException ? ex.Message : "Não foi possível alterar o perfil.", "Perfis", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
     }
+    private void btnAuditoria_Click(object? sender, EventArgs e)
+    {
+        using var tela = new FrmAuditoria(_operadorId);
+        tela.ShowDialog(this);
+    }
 }

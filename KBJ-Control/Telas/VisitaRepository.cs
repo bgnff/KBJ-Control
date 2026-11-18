@@ -35,11 +35,21 @@ public class VisitaRepository
     public bool RegistrarSaida(uint visitaId, uint usuarioId)
     {
         using var conexao = ConexaoBD.ObterConexao();
+        conexao.Open();
+        using var transacao = conexao.BeginTransaction();
         using var comando = conexao.CreateCommand();
+        comando.Transaction = transacao;
         comando.CommandText = "UPDATE visitas SET data_saida = NOW(), usuario_saida_id = @usuario, status_visita = 'ENCERRADA' WHERE visita_id = @id AND status_visita = 'EM ANDAMENTO' AND data_saida IS NULL";
         comando.Parameters.AddWithValue("@id", visitaId);
         comando.Parameters.AddWithValue("@usuario", usuarioId);
-        conexao.Open();
-        return comando.ExecuteNonQuery() == 1;
+        bool alterada = comando.ExecuteNonQuery() == 1;
+        if (alterada)
+        {
+            comando.CommandText = "INSERT INTO logs_auditoria (usuario_id, acao, recurso) VALUES (@usuario, 'REGISTRAR_SAIDA', @recurso)";
+            comando.Parameters.AddWithValue("@recurso", $"visitas/{visitaId}");
+            comando.ExecuteNonQuery();
+        }
+        transacao.Commit();
+        return alterada;
     }
 }
