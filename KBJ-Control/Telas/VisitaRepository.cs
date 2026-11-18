@@ -3,6 +3,13 @@ using MySqlConnector;
 
 public class VisitaRepository
 {
+    public int ContarSaidasHoje()
+    {
+        using var conexao = ConexaoBD.ObterConexao();
+        using var comando = new MySqlCommand("SELECT COUNT(*) FROM visitas WHERE data_saida >= CURDATE() AND data_saida < CURDATE() + INTERVAL 1 DAY", conexao);
+        conexao.Open(); return Convert.ToInt32(comando.ExecuteScalar());
+    }
+
     public void AtualizarDetalhes(uint operadorId, uint visitaId, string empresa, string destino, string observacoes)
     {
         if (!new UsuarioRepository().EhAdministrador(operadorId)) throw new UnauthorizedAccessException();
