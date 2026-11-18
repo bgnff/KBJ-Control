@@ -80,6 +80,8 @@ public class VisitanteRepository
             WHERE @pesquisa = ''
                OR CONCAT_WS(' ', v.nome, v.sobrenome) LIKE @termo
                OR v.codigo_legal LIKE @termo
+               OR EXISTS (SELECT 1 FROM visitas vi WHERE vi.visitante_id = v.visitante_id
+                          AND (vi.empresa_origem LIKE @termo OR vi.destino LIKE @termo))
             ORDER BY v.nome, v.sobrenome, v.visitante_id;
             """;
 

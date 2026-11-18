@@ -167,7 +167,7 @@ namespace KBJK_Control.Telas.Visitantes
             txtPesquisaVisitantes.ForeColor = Color.FromArgb(48, 55, 65);
             txtPesquisaVisitantes.Location = new Point(0, 12);
             txtPesquisaVisitantes.Name = "txtPesquisaVisitantes";
-            txtPesquisaVisitantes.PlaceholderText = "Pesquise por nome ou documento";
+            txtPesquisaVisitantes.PlaceholderText = "Nome, documento, empresa ou destino";
             txtPesquisaVisitantes.Size = new Size(340, 30);
             txtPesquisaVisitantes.TabIndex = 0;
             // 
