@@ -205,7 +205,7 @@ namespace KBJK_Control.Telas.Principal
 
         private void btnHistorico_Click(object sender, EventArgs e)
         {
-            AbrirTela(new ucHistorico());
+            AbrirTela(new ucHistorico(_usuarioId));
             SelecionarBotao(btnHistorico);
         }
         private void btnDashboard_Click(object sender, EventArgs e)

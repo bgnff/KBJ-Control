@@ -8,6 +8,7 @@ namespace KBJK_Control.Telas.Historico
     {
         private readonly VisitaRepository _repository = new();
         private bool _atualizandoFiltros;
+        private readonly uint _usuarioId;
         public ucHistorico()
         {
             InitializeComponent();
@@ -27,10 +28,11 @@ namespace KBJK_Control.Telas.Historico
             colSituacao.DataPropertyName = "situacao";
             cmbSituacaoHistorico.SelectedIndex = 0;
             dtpDataInicial.Value = DateTime.Today.AddDays(-30);
-            Load += (_, _) => { if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime) Carregar(); };
+            Load += (_, _) => { if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime) { ConfigurarEdicao(); Carregar(); } };
             btnFiltrarHistorico.Click += (_, _) => Carregar();
             btnLimparFiltros.Click += LimparFiltros;
             btnExportarHistorico.Click += ExportarHistorico;
+            btnEditarVisita.Click += EditarVisita;
             txtPesquisaHistorico.KeyDown += (_, e) =>
             {
                 if (e.KeyCode != Keys.Enter) return;
@@ -43,6 +45,21 @@ namespace KBJK_Control.Telas.Historico
             dgvHistorico.CellPainting += DesenharSituacao;
             Resize += (_, _) => AplicarBordasArredondadas();
             HandleCreated += (_, _) => AplicarBordasArredondadas();
+        }
+
+        public ucHistorico(uint usuarioId) : this() => _usuarioId = usuarioId;
+
+        private void ConfigurarEdicao()
+        {
+            try { btnEditarVisita.Visible = _usuarioId != 0 && new UsuarioRepository().EhAdministrador(_usuarioId); }
+            catch (MySqlConnector.MySqlException) { btnEditarVisita.Visible = false; }
+        }
+
+        private void EditarVisita(object? sender, EventArgs e)
+        {
+            if (dgvHistorico.CurrentRow?.DataBoundItem is not DataRowView linha) { MessageBox.Show("Selecione uma visita."); return; }
+            using var tela = new FrmEditarVisita(_usuarioId, Convert.ToUInt32(linha["visita_id"]), Convert.ToString(linha["empresa_origem"]) ?? "", Convert.ToString(linha["destino"]) ?? "", Convert.ToString(linha["observacoes"]) ?? "");
+            if (tela.ShowDialog(FindForm()) == DialogResult.OK) Carregar();
         }
 
         private void ExportarHistorico(object? sender, EventArgs e)

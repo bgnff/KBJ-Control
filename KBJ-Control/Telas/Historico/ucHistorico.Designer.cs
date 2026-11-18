@@ -35,6 +35,7 @@ namespace KBJK_Control.Telas.Historico
             lblDescricaoHistorico = new Label();
             lblTituloHistorico = new Label();
             btnExportarHistorico = new Button();
+            btnEditarVisita = new Button();
             tlpFiltrosHistorico = new TableLayoutPanel();
             lblPesquisaHistorico = new Label();
             lblDataInicial = new Label();
@@ -89,6 +90,7 @@ namespace KBJK_Control.Telas.Historico
             pnlCabecalhoHistorico.Controls.Add(lblDescricaoHistorico);
             pnlCabecalhoHistorico.Controls.Add(lblTituloHistorico);
             pnlCabecalhoHistorico.Controls.Add(btnExportarHistorico);
+            pnlCabecalhoHistorico.Controls.Add(btnEditarVisita);
             pnlCabecalhoHistorico.Dock = DockStyle.Fill;
             pnlCabecalhoHistorico.Location = new Point(24, 24);
             pnlCabecalhoHistorico.Margin = new Padding(0);
@@ -109,6 +111,17 @@ namespace KBJK_Control.Telas.Historico
             btnExportarHistorico.TabIndex = 2;
             btnExportarHistorico.Text = "Exportar CSV";
             btnExportarHistorico.UseVisualStyleBackColor = false;
+            // btnEditarVisita
+            btnEditarVisita.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnEditarVisita.BackColor = Color.White;
+            btnEditarVisita.FlatStyle = FlatStyle.Flat;
+            btnEditarVisita.FlatAppearance.BorderColor = Color.FromArgb(218, 226, 236);
+            btnEditarVisita.Location = new Point(642, 12);
+            btnEditarVisita.Name = "btnEditarVisita";
+            btnEditarVisita.Size = new Size(150, 38);
+            btnEditarVisita.Text = "Editar visita";
+            btnEditarVisita.Visible = false;
+            btnEditarVisita.UseVisualStyleBackColor = false;
             // 
             // lblDescricaoHistorico
             // 
@@ -423,6 +436,7 @@ namespace KBJK_Control.Telas.Historico
         private Label lblDescricaoHistorico;
         private Label lblTituloHistorico;
         private Button btnExportarHistorico;
+        private Button btnEditarVisita;
         private TableLayoutPanel tlpFiltrosHistorico;
         private Label lblPesquisaHistorico;
         private Label lblDataInicial;

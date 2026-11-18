@@ -3,6 +3,25 @@ using MySqlConnector;
 
 public class VisitaRepository
 {
+    public void AtualizarDetalhes(uint operadorId, uint visitaId, string empresa, string destino, string observacoes)
+    {
+        if (!new UsuarioRepository().EhAdministrador(operadorId)) throw new UnauthorizedAccessException();
+        using var conexao = ConexaoBD.ObterConexao(); conexao.Open();
+        using var transacao = conexao.BeginTransaction();
+        using var comando = conexao.CreateCommand(); comando.Transaction = transacao;
+        comando.CommandText = "SELECT visita_id FROM visitas WHERE visita_id=@id FOR UPDATE";
+        comando.Parameters.AddWithValue("@id", visitaId);
+        if (comando.ExecuteScalar() is null) throw new InvalidOperationException("Visita não encontrada.");
+        comando.CommandText = "UPDATE visitas SET empresa_origem=@empresa, destino=@destino, observacoes=@observacoes WHERE visita_id=@id";
+        comando.Parameters.AddWithValue("@empresa", string.IsNullOrWhiteSpace(empresa) ? DBNull.Value : empresa);
+        comando.Parameters.AddWithValue("@destino", destino);
+        comando.Parameters.AddWithValue("@observacoes", string.IsNullOrWhiteSpace(observacoes) ? DBNull.Value : observacoes);
+        comando.ExecuteNonQuery();
+        comando.CommandText = "INSERT INTO logs_auditoria (usuario_id, acao, recurso) VALUES (@usuario, 'EDITAR_VISITA', @recurso)";
+        comando.Parameters.AddWithValue("@usuario", operadorId); comando.Parameters.AddWithValue("@recurso", $"visitas/{visitaId}");
+        comando.ExecuteNonQuery(); transacao.Commit();
+    }
+
     public DataTable Listar(string pesquisa = "", DateTime? inicio = null, DateTime? fim = null, string? situacao = null)
     {
         const string sql = """
