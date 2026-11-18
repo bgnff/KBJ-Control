@@ -33,6 +33,7 @@ namespace KBJK_Control.Telas.Visitantes
             tlpVisitantes = new TableLayoutPanel();
             pnlCabecalhoVisitantes = new Panel();
             btnCadastrarVisitante = new Button();
+            btnEditarVisitante = new Button();
             lblTituloVisitantes = new Label();
             lblDescricaoVisitantes = new Label();
             pnlPesquisaVisitantes = new Panel();
@@ -76,6 +77,7 @@ namespace KBJK_Control.Telas.Visitantes
             // pnlCabecalhoVisitantes
             // 
             pnlCabecalhoVisitantes.Controls.Add(btnCadastrarVisitante);
+            pnlCabecalhoVisitantes.Controls.Add(btnEditarVisitante);
             pnlCabecalhoVisitantes.Controls.Add(lblTituloVisitantes);
             pnlCabecalhoVisitantes.Controls.Add(lblDescricaoVisitantes);
             pnlCabecalhoVisitantes.Dock = DockStyle.Fill;
@@ -85,6 +87,17 @@ namespace KBJK_Control.Telas.Visitantes
             pnlCabecalhoVisitantes.Padding = new Padding(24);
             pnlCabecalhoVisitantes.Size = new Size(952, 72);
             pnlCabecalhoVisitantes.TabIndex = 0;
+            // btnEditarVisitante
+            btnEditarVisitante.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnEditarVisitante.BackColor = Color.White;
+            btnEditarVisitante.FlatStyle = FlatStyle.Flat;
+            btnEditarVisitante.FlatAppearance.BorderColor = Color.FromArgb(212, 217, 223);
+            btnEditarVisitante.Location = new Point(598, 14);
+            btnEditarVisitante.Name = "btnEditarVisitante";
+            btnEditarVisitante.Size = new Size(145, 40);
+            btnEditarVisitante.Text = "Editar cadastro";
+            btnEditarVisitante.UseVisualStyleBackColor = false;
+            btnEditarVisitante.Visible = false;
             // 
             // btnCadastrarVisitante
             // 
@@ -286,6 +299,7 @@ namespace KBJK_Control.Telas.Visitantes
         private TableLayoutPanel tlpVisitantes;
         private Panel pnlCabecalhoVisitantes;
         private Button btnCadastrarVisitante;
+        private Button btnEditarVisitante;
         private Label lblTituloVisitantes;
         private Label lblDescricaoVisitantes;
         private Panel pnlPesquisaVisitantes;

@@ -25,12 +25,20 @@ namespace KBJK_Control.Telas.Visitantes
             btnPesquisarVisitantes.Click += btnPesquisarVisitantes_Click;
             txtPesquisaVisitantes.KeyDown += txtPesquisaVisitantes_KeyDown;
             btnCadastrarVisitante.Click += btnCadastrarVisitante_Click;
+            btnEditarVisitante.Click += EditarVisitante;
             dgvVisitantes.CellContentClick += SelecionarParaEntrada;
             Resize += (_, _) => AplicarBordasArredondadas();
             HandleCreated += (_, _) => AplicarBordasArredondadas();
         }
 
         public ucVisitantes(uint usuarioId) : this() => _usuarioId = usuarioId;
+
+        private void EditarVisitante(object? sender, EventArgs e)
+        {
+            if (dgvVisitantes.CurrentRow?.DataBoundItem is not System.Data.DataRowView linha) { MessageBox.Show("Selecione um visitante."); return; }
+            using var tela = new KBJK_Control.Telas.Dashboard.FrmCadastrarVisitante(_usuarioId, Convert.ToUInt32(linha["visitante_id"]));
+            if (tela.ShowDialog(FindForm()) == DialogResult.OK) CarregarVisitantes();
+        }
 
         private void SelecionarParaEntrada(object? sender, DataGridViewCellEventArgs e)
         {
@@ -91,6 +99,8 @@ namespace KBJK_Control.Telas.Visitantes
 
         private void ucVisitantes_Load(object? sender, EventArgs e)
         {
+            try { btnEditarVisitante.Visible = _usuarioId != 0 && new UsuarioRepository().EhAdministrador(_usuarioId); }
+            catch (MySqlConnector.MySqlException) { btnEditarVisitante.Visible = false; }
             CarregarVisitantes();
         }
 

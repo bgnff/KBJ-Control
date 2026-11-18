@@ -3,6 +3,36 @@ using System.Data;
 
 public class VisitanteRepository
 {
+    public DataTable Obter(uint visitanteId)
+    {
+        using var conexao = ConexaoBD.ObterConexao();
+        using var comando = new MySqlCommand("SELECT visitante_id, nome, sobrenome, tipo_documento, codigo_legal, pais_emissor FROM visitantes WHERE visitante_id=@id", conexao);
+        comando.Parameters.AddWithValue("@id", visitanteId);
+        conexao.Open();
+        using var leitor = comando.ExecuteReader();
+        var tabela = new DataTable(); tabela.Load(leitor); return tabela;
+    }
+
+    public void Atualizar(uint operadorId, uint visitanteId, string nome, string sobrenome, string tipoDocumento, string documento, string pais)
+    {
+        if (!new UsuarioRepository().EhAdministrador(operadorId)) throw new UnauthorizedAccessException();
+        using var conexao = ConexaoBD.ObterConexao();
+        conexao.Open();
+        using var transacao = conexao.BeginTransaction();
+        using var comando = conexao.CreateCommand(); comando.Transaction = transacao;
+        comando.CommandText = "SELECT visitante_id FROM visitantes WHERE visitante_id=@id FOR UPDATE";
+        comando.Parameters.AddWithValue("@id", visitanteId);
+        if (comando.ExecuteScalar() is null) throw new InvalidOperationException("Visitante não encontrado.");
+        comando.CommandText = "UPDATE visitantes SET nome=@nome, sobrenome=@sobrenome, tipo_documento=@tipo, codigo_legal=@documento, pais_emissor=@pais WHERE visitante_id=@id";
+        comando.Parameters.AddWithValue("@nome", nome); comando.Parameters.AddWithValue("@sobrenome", sobrenome);
+        comando.Parameters.AddWithValue("@tipo", tipoDocumento); comando.Parameters.AddWithValue("@documento", documento);
+        comando.Parameters.AddWithValue("@pais", pais);
+        comando.ExecuteNonQuery();
+        comando.CommandText = "INSERT INTO logs_auditoria (usuario_id, acao, recurso) VALUES (@usuario, 'EDITAR_VISITANTE', @recurso)";
+        comando.Parameters.AddWithValue("@usuario", operadorId); comando.Parameters.AddWithValue("@recurso", $"visitantes/{visitanteId}");
+        comando.ExecuteNonQuery(); transacao.Commit();
+    }
+
     public uint Cadastrar(string nome, string sobrenome, string tipoDocumento, string documento, string pais)
     {
         const string sql = """

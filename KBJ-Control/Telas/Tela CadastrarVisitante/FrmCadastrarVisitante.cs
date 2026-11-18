@@ -14,6 +14,8 @@ namespace KBJK_Control.Telas.Dashboard
 {
     public partial class FrmCadastrarVisitante : Form
     {
+        private readonly uint? _visitanteId;
+        private readonly uint _operadorId;
         public FrmCadastrarVisitante()
         {
             InitializeComponent();
@@ -42,6 +44,33 @@ namespace KBJK_Control.Telas.Dashboard
             CancelButton = btnCancelar;
             Shown += (_, _) => AplicarArredondamentos();
             Resize += (_, _) => AplicarArredondamentos();
+        }
+
+        public FrmCadastrarVisitante(uint operadorId, uint visitanteId) : this()
+        {
+            _operadorId = operadorId;
+            _visitanteId = visitanteId;
+            Text = "KBJ Control - Editar visitante";
+            lblTitulo.Text = "Editar visitante";
+            btnSalvarCadastro.Text = "Salvar alterações";
+            Load += (_, _) => CarregarCadastro();
+        }
+
+        private void CarregarCadastro()
+        {
+            try
+            {
+                if (!new UsuarioRepository().EhAdministrador(_operadorId)) { MessageBox.Show("Somente administradores podem editar cadastros."); Close(); return; }
+                var dados = new VisitanteRepository().Obter(_visitanteId!.Value);
+                if (dados.Rows.Count == 0) { MessageBox.Show("Visitante não encontrado."); Close(); return; }
+                var linha = dados.Rows[0];
+                txtNome.Text = Convert.ToString(linha["nome"]);
+                txtSobrenome.Text = Convert.ToString(linha["sobrenome"]);
+                cbxTipoDocumento.SelectedItem = Convert.ToString(linha["tipo_documento"]);
+                textBox1.Text = Convert.ToString(linha["codigo_legal"]);
+                cbxEmissor.Text = Convert.ToString(linha["pais_emissor"]);
+            }
+            catch (MySqlConnector.MySqlException) { MessageBox.Show("Não foi possível carregar o cadastro."); Close(); }
         }
 
         private void AplicarArredondamentos()
@@ -75,8 +104,9 @@ namespace KBJK_Control.Telas.Dashboard
 
             try
             {
-                new VisitanteRepository().Cadastrar(nome, sobrenome, tipo, documento, pais);
-                MessageBox.Show("Visitante cadastrado com sucesso.", "Cadastro de visitante", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (_visitanteId.HasValue) new VisitanteRepository().Atualizar(_operadorId, _visitanteId.Value, nome, sobrenome, tipo, documento, pais);
+                else new VisitanteRepository().Cadastrar(nome, sobrenome, tipo, documento, pais);
+                MessageBox.Show(_visitanteId.HasValue ? "Cadastro atualizado com sucesso." : "Visitante cadastrado com sucesso.", "Cadastro de visitante", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 DialogResult = DialogResult.OK;
                 Close();
             }
@@ -87,6 +117,10 @@ namespace KBJK_Control.Telas.Dashboard
             catch (MySqlConnector.MySqlException)
             {
                 MessageBox.Show("Não foi possível salvar o visitante. Verifique a conexão com o banco e tente novamente.", "Erro ao cadastrar", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException or InvalidOperationException)
+            {
+                MessageBox.Show(ex is UnauthorizedAccessException ? "Você não tem permissão para editar o cadastro." : ex.Message, "Cadastro de visitante", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
