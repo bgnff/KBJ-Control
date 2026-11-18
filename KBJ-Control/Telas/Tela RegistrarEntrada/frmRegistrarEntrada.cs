@@ -46,7 +46,7 @@ namespace KBJK_Control.Telas.Tela_RegistrarEntrada
             lblTitulo.MouseDown += MoverJanela;
             btnCadastrarNVisitante.Click += (_, _) =>
             {
-                using var cadastro = new KBJK_Control.Telas.Dashboard.FrmCadastrarVisitante();
+                using var cadastro = new KBJK_Control.Telas.Dashboard.FrmCadastrarVisitante(_usuarioId);
                 if (cadastro.ShowDialog(this) == DialogResult.OK) CarregarVisitantes();
             };
             Shown += (_, _) =>

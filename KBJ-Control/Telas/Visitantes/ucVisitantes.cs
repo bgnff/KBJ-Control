@@ -55,7 +55,7 @@ namespace KBJK_Control.Telas.Visitantes
 
         private void btnCadastrarVisitante_Click(object? sender, EventArgs e)
         {
-            using var tela = new KBJK_Control.Telas.Dashboard.FrmCadastrarVisitante();
+            using var tela = new KBJK_Control.Telas.Dashboard.FrmCadastrarVisitante(_usuarioId);
             if (tela.ShowDialog(FindForm()) == DialogResult.OK)
                 CarregarVisitantes();
         }

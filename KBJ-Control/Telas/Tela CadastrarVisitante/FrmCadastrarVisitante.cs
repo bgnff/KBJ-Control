@@ -46,9 +46,10 @@ namespace KBJK_Control.Telas.Dashboard
             Resize += (_, _) => AplicarArredondamentos();
         }
 
-        public FrmCadastrarVisitante(uint operadorId, uint visitanteId) : this()
+        public FrmCadastrarVisitante(uint operadorId) : this() => _operadorId = operadorId;
+
+        public FrmCadastrarVisitante(uint operadorId, uint visitanteId) : this(operadorId)
         {
-            _operadorId = operadorId;
             _visitanteId = visitanteId;
             Text = "KBJ Control - Editar visitante";
             lblTitulo.Text = "Editar visitante";
@@ -92,6 +93,7 @@ namespace KBJK_Control.Telas.Dashboard
 
         private void SalvarCadastro(object? sender, EventArgs e)
         {
+            if (_operadorId == 0) { MessageBox.Show("Entre no sistema para salvar um cadastro."); return; }
             var nome = txtNome.Text.Trim();
             var sobrenome = txtSobrenome.Text.Trim();
             var documento = textBox1.Text.Trim();
@@ -105,7 +107,7 @@ namespace KBJK_Control.Telas.Dashboard
             try
             {
                 if (_visitanteId.HasValue) new VisitanteRepository().Atualizar(_operadorId, _visitanteId.Value, nome, sobrenome, tipo, documento, pais);
-                else new VisitanteRepository().Cadastrar(nome, sobrenome, tipo, documento, pais);
+                else new VisitanteRepository().Cadastrar(nome, sobrenome, tipo, documento, pais, _operadorId);
                 MessageBox.Show(_visitanteId.HasValue ? "Cadastro atualizado com sucesso." : "Visitante cadastrado com sucesso.", "Cadastro de visitante", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 DialogResult = DialogResult.OK;
                 Close();

@@ -33,7 +33,7 @@ public class VisitanteRepository
         comando.ExecuteNonQuery(); transacao.Commit();
     }
 
-    public uint Cadastrar(string nome, string sobrenome, string tipoDocumento, string documento, string pais)
+    public uint Cadastrar(string nome, string sobrenome, string tipoDocumento, string documento, string pais, uint operadorId = 0)
     {
         const string sql = """
             INSERT INTO visitantes (nome, sobrenome, tipo_documento, codigo_legal, pais_emissor)
@@ -41,14 +41,25 @@ public class VisitanteRepository
             SELECT LAST_INSERT_ID();
             """;
         using var conexao = ConexaoBD.ObterConexao();
+        conexao.Open();
+        using var transacao = conexao.BeginTransaction();
         using var comando = new MySqlCommand(sql, conexao);
+        comando.Transaction = transacao;
         comando.Parameters.AddWithValue("@nome", nome);
         comando.Parameters.AddWithValue("@sobrenome", sobrenome);
         comando.Parameters.AddWithValue("@tipo", tipoDocumento);
         comando.Parameters.AddWithValue("@documento", documento);
         comando.Parameters.AddWithValue("@pais", pais);
-        conexao.Open();
-        return Convert.ToUInt32(comando.ExecuteScalar());
+        uint id = Convert.ToUInt32(comando.ExecuteScalar());
+        if (operadorId != 0)
+        {
+            comando.CommandText = "INSERT INTO logs_auditoria (usuario_id, acao, recurso) VALUES (@usuario, 'CADASTRAR_VISITANTE', @recurso)";
+            comando.Parameters.AddWithValue("@usuario", operadorId);
+            comando.Parameters.AddWithValue("@recurso", $"visitantes/{id}");
+            comando.ExecuteNonQuery();
+        }
+        transacao.Commit();
+        return id;
     }
 
     public DataTable Listar(string pesquisa = "")
