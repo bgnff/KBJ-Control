@@ -72,11 +72,12 @@ namespace KBJK_Control.Telas.Principal
             btnVisitantes.Tag = IconChar.Users;
             btnHistorico.Tag = IconChar.Clock;
             btnSair.Tag = IconChar.SignOutAlt;
+            btnPerfis.Tag = IconChar.UserShield;
 
             Button[] botoes =
             {
         btnDashboard, btnRecepcao, btnVisitantes,
-        btnHistorico, btnSair
+        btnHistorico, btnSair, btnPerfis
     };
 
             foreach (Button botao in botoes)
@@ -179,6 +180,11 @@ namespace KBJK_Control.Telas.Principal
                 {
                     lblNomeUsuario.Text = perfil.NomeExibicao;
                     lblLoginUsuario.Text = perfil.NomeUsuario;
+                }
+                else if (!string.IsNullOrWhiteSpace(perfil.NomeUsuario))
+                {
+                    lblNomeUsuario.Text = perfil.NomeUsuario;
+                    lblLoginUsuario.Text = "Usuário conectado";
                 }
             }
             catch (MySqlConnector.MySqlException)
