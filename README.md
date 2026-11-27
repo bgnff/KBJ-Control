@@ -31,7 +31,7 @@ A aplicação oferece uma interface intuitiva, recursos de cadastro, acompanhame
 ## Interface do sistema
 
 <p align="center">
-  <img src="screenshots/dashboard.jpeg" alt="Dashboard KBJ Control" width="850">
+  <img src="KBJ-Control/screenshots/dashboard.jpeg" alt="Dashboard KBJ Control" width="850">
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@ A aplicação oferece uma interface intuitiva, recursos de cadastro, acompanhame
 <!-- Adicione novas capturas de tela abaixo -->
 
 <p align="center">
-  <img src="screenshots/recepcao.jpeg" alt="Tela de Recepção" width="850">
+  <img src="KBJ-Control/screenshots/recepcao.jpeg" alt="Tela de Recepção" width="850">
 </p>
 
 <p align="center">
@@ -49,7 +49,7 @@ A aplicação oferece uma interface intuitiva, recursos de cadastro, acompanhame
 </p>
 
 <p align="center">
-  <img src="screenshots/visitantes.jpeg" alt="Tela de Visitantes" width="850">
+  <img src="KBJ-Control/screenshots/visitantes.jpeg" alt="Tela de Visitantes" width="850">
 </p>
 
 <p align="center">
@@ -57,7 +57,7 @@ A aplicação oferece uma interface intuitiva, recursos de cadastro, acompanhame
 </p>
 
 <p align="center">
-  <img src="screenshots/historico.jpeg" alt="Tela de Histórico" width="850">
+  <img src="KBJ-Control/screenshots/historico.jpeg" alt="Tela de Histórico" width="850">
 </p>
 
 <p align="center">
