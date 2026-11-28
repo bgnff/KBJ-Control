@@ -26,6 +26,7 @@ namespace KBJK_Control.Telas.Dashboard
             btnRegistrarEntrada.Click += AbrirRegistroEntrada;
             pnlPresentes.SizeChanged += (_, _) => AplicarBordasArredondadas();
             pnlEntradas.SizeChanged += (_, _) => AplicarBordasArredondadas();
+            pnlSaidas.SizeChanged += (_, _) => AplicarBordasArredondadas();
             pnlCadastros.SizeChanged += (_, _) => AplicarBordasArredondadas();
             dgvVisitasHoje.AutoGenerateColumns = false;
             colVisitante.DataPropertyName = "visitante";
@@ -47,6 +48,7 @@ namespace KBJK_Control.Telas.Dashboard
         {
             AtualizarRegiao(pnlPresentes);
             AtualizarRegiao(pnlEntradas);
+            AtualizarRegiao(pnlSaidas);
             AtualizarRegiao(pnlCadastros);
         }
 
@@ -76,7 +78,7 @@ namespace KBJK_Control.Telas.Dashboard
 
         private void AbrirCadastro(object? sender, EventArgs e)
         {
-            using var tela = new FrmCadastrarVisitante();
+            using var tela = new FrmCadastrarVisitante(_usuarioId);
             if (tela.ShowDialog(FindForm()) == DialogResult.OK) Carregar();
         }
 
@@ -108,6 +110,7 @@ namespace KBJK_Control.Telas.Dashboard
                     .ToString();
 
                 lblTotalEntradas.Text = visitasHoje.Rows.Count.ToString();
+                lblTotalSaidas.Text = repo.ContarSaidasHoje().ToString();
 
                 lblTotalCadastros.Text = new VisitanteRepository()
                     .ContarCadastrosHoje()
@@ -155,7 +158,7 @@ namespace KBJK_Control.Telas.Dashboard
 
         private void dgvVisitasHoje_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+            if (e.RowIndex < 0 || e.ColumnIndex < 0 || e.CellStyle is null)
                 return;
 
             if (dgvVisitasHoje.Columns[e.ColumnIndex].Name != "colSituacao")

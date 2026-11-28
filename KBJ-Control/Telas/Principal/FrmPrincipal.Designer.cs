@@ -40,6 +40,7 @@
             btnVisitantes = new Button();
             btnRecepcao = new Button();
             btnDashboard = new Button();
+            btnPerfis = new Button();
             tlpUsuario = new TableLayoutPanel();
             lblNomeUsuario = new Label();
             lblLoginUsuario = new Label();
@@ -148,11 +149,14 @@
             tlpNavegacao.Controls.Add(btnVisitantes, 0, 2);
             tlpNavegacao.Controls.Add(btnRecepcao, 0, 1);
             tlpNavegacao.Controls.Add(btnDashboard, 0, 0);
+            tlpNavegacao.Controls.Add(btnPerfis, 0, 4);
             tlpNavegacao.Dock = DockStyle.Fill;
             tlpNavegacao.Location = new Point(0, 168);
             tlpNavegacao.Margin = new Padding(0);
             tlpNavegacao.Name = "tlpNavegacao";
-            tlpNavegacao.RowCount = 5;
+            tlpNavegacao.Padding = new Padding(12, 0, 12, 0);
+            tlpNavegacao.RowCount = 6;
+            tlpNavegacao.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
             tlpNavegacao.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
             tlpNavegacao.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
             tlpNavegacao.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
@@ -160,6 +164,20 @@
             tlpNavegacao.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpNavegacao.Size = new Size(200, 391);
             tlpNavegacao.TabIndex = 1;
+            // btnPerfis
+            btnPerfis.BackColor = Color.FromArgb(20, 34, 55);
+            btnPerfis.Cursor = Cursors.Hand;
+            btnPerfis.Dock = DockStyle.Fill;
+            btnPerfis.FlatAppearance.BorderSize = 0;
+            btnPerfis.FlatStyle = FlatStyle.Flat;
+            btnPerfis.ForeColor = Color.White;
+            btnPerfis.Margin = new Padding(0, 4, 0, 4);
+            btnPerfis.Name = "btnPerfis";
+            btnPerfis.Text = "  Perfis de acesso";
+            btnPerfis.TextAlign = ContentAlignment.MiddleLeft;
+            btnPerfis.Visible = false;
+            btnPerfis.UseVisualStyleBackColor = false;
+            btnPerfis.Click += btnPerfis_Click;
             // 
             // btnHistorico
             // 
@@ -170,7 +188,7 @@
             btnHistorico.FlatStyle = FlatStyle.Flat;
             btnHistorico.ForeColor = Color.White;
             btnHistorico.Location = new Point(0, 144);
-            btnHistorico.Margin = new Padding(0);
+            btnHistorico.Margin = new Padding(0, 4, 0, 4);
             btnHistorico.Name = "btnHistorico";
             btnHistorico.Padding = new Padding(20, 0, 0, 0);
             btnHistorico.Size = new Size(200, 48);
@@ -189,7 +207,7 @@
             btnVisitantes.FlatStyle = FlatStyle.Flat;
             btnVisitantes.ForeColor = Color.White;
             btnVisitantes.Location = new Point(0, 96);
-            btnVisitantes.Margin = new Padding(0);
+            btnVisitantes.Margin = new Padding(0, 4, 0, 4);
             btnVisitantes.Name = "btnVisitantes";
             btnVisitantes.Padding = new Padding(20, 0, 0, 0);
             btnVisitantes.Size = new Size(200, 48);
@@ -208,7 +226,7 @@
             btnRecepcao.FlatStyle = FlatStyle.Flat;
             btnRecepcao.ForeColor = Color.White;
             btnRecepcao.Location = new Point(0, 48);
-            btnRecepcao.Margin = new Padding(0);
+            btnRecepcao.Margin = new Padding(0, 4, 0, 4);
             btnRecepcao.Name = "btnRecepcao";
             btnRecepcao.Padding = new Padding(20, 0, 0, 0);
             btnRecepcao.Size = new Size(200, 48);
@@ -227,7 +245,7 @@
             btnDashboard.FlatStyle = FlatStyle.Flat;
             btnDashboard.ForeColor = Color.Black;
             btnDashboard.Location = new Point(0, 0);
-            btnDashboard.Margin = new Padding(0);
+            btnDashboard.Margin = new Padding(0, 4, 0, 4);
             btnDashboard.Name = "btnDashboard";
             btnDashboard.Padding = new Padding(20, 0, 0, 0);
             btnDashboard.Size = new Size(200, 48);
@@ -240,13 +258,14 @@
             // tlpUsuario
             // 
             tlpUsuario.ColumnCount = 1;
+            tlpUsuario.BackColor = Color.FromArgb(29, 48, 74);
             tlpUsuario.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             tlpUsuario.Controls.Add(lblNomeUsuario, 0, 0);
             tlpUsuario.Controls.Add(lblLoginUsuario, 0, 1);
             tlpUsuario.Controls.Add(btnSair, 0, 2);
             tlpUsuario.Dock = DockStyle.Fill;
             tlpUsuario.Location = new Point(0, 531);
-            tlpUsuario.Margin = new Padding(0);
+            tlpUsuario.Margin = new Padding(12, 0, 12, 14);
             tlpUsuario.Name = "tlpUsuario";
             tlpUsuario.Padding = new Padding(16, 12, 16, 12);
             tlpUsuario.RowCount = 3;
@@ -282,7 +301,7 @@
             // 
             // btnSair
             // 
-            btnSair.BackColor = Color.FromArgb(20, 34, 55);
+            btnSair.BackColor = Color.FromArgb(29, 48, 74);
             btnSair.Cursor = Cursors.Hand;
             btnSair.Dock = DockStyle.Fill;
             btnSair.FlatAppearance.BorderSize = 0;
@@ -345,6 +364,7 @@
         private Button btnVisitantes;
         private Button btnRecepcao;
         private Button btnDashboard;
+        private Button btnPerfis;
         private TableLayoutPanel tlpUsuario;
         private Label lblNomeUsuario;
         private Label lblLoginUsuario;

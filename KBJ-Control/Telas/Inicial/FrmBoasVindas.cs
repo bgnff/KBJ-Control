@@ -27,9 +27,6 @@ namespace KBJK_Control.Telas.Inicial
             AtualizarEstadoMaximizar();
             AplicarCantosArredondados(btnIniciar, 8);
         }
-
-   
-
         private void btnIniciar_Click(object sender, EventArgs e)
         {
             Hide();

@@ -33,9 +33,23 @@ namespace KBJK_Control.Telas.Principal
 
            
             CarregarPerfilUsuario();
+            ConfigurarAcessoAdministrativo();
             AnimacaoUI.AnimarAbertura(this);
             AbrirTela(new ucDashboard(usuarioId));
             SelecionarBotao(btnDashboard);
+        }
+
+        private void ConfigurarAcessoAdministrativo()
+        {
+            if (_usuarioId == 0 || System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime) return;
+            try { btnPerfis.Visible = new UsuarioRepository().EhAdministrador(_usuarioId); }
+            catch (MySqlConnector.MySqlException) { btnPerfis.Visible = false; }
+        }
+
+        private void btnPerfis_Click(object? sender, EventArgs e)
+        {
+            using var tela = new KBJK_Control.Telas.Administracao.FrmPerfis(_usuarioId);
+            tela.ShowDialog(this);
         }
 
         private void AbrirTela(UserControl tela)
@@ -58,11 +72,12 @@ namespace KBJK_Control.Telas.Principal
             btnVisitantes.Tag = IconChar.Users;
             btnHistorico.Tag = IconChar.Clock;
             btnSair.Tag = IconChar.SignOutAlt;
+            btnPerfis.Tag = IconChar.UserShield;
 
             Button[] botoes =
             {
         btnDashboard, btnRecepcao, btnVisitantes,
-        btnHistorico, btnSair
+        btnHistorico, btnSair, btnPerfis
     };
 
             foreach (Button botao in botoes)
@@ -91,13 +106,14 @@ namespace KBJK_Control.Telas.Principal
                 gerador.IconColor = botao.ForeColor;
 
                 Image novaImagem = (Image)gerador.Image.Clone();
-                Image imagemAnterior = botao.Image;
+                Image? imagemAnterior = botao.Image;
+               
+
 
                 botao.Image = novaImagem;
                 imagemAnterior?.Dispose();
             }
         }
-
 
         private void SelecionarBotao(Button selecionado)
         {
@@ -167,6 +183,11 @@ namespace KBJK_Control.Telas.Principal
                     lblNomeUsuario.Text = perfil.NomeExibicao;
                     lblLoginUsuario.Text = perfil.NomeUsuario;
                 }
+                else if (!string.IsNullOrWhiteSpace(perfil.NomeUsuario))
+                {
+                    lblNomeUsuario.Text = perfil.NomeUsuario;
+                    lblLoginUsuario.Text = "Usuário conectado";
+                }
             }
             catch (MySqlConnector.MySqlException)
             {
@@ -192,7 +213,7 @@ namespace KBJK_Control.Telas.Principal
 
         private void btnHistorico_Click(object sender, EventArgs e)
         {
-            AbrirTela(new ucHistorico());
+            AbrirTela(new ucHistorico(_usuarioId));
             SelecionarBotao(btnHistorico);
         }
         private void btnDashboard_Click(object sender, EventArgs e)
@@ -211,7 +232,7 @@ namespace KBJK_Control.Telas.Principal
 
         private void btnVisitantes_Click(object sender, EventArgs e)
         {
-            AbrirTela(new ucVisitantes());
+            AbrirTela(new ucVisitantes(_usuarioId));
             SelecionarBotao(btnVisitantes);
         }
 

@@ -20,6 +20,8 @@ namespace KBJK_Control.Telas.Recepcao
             btnPesquisar.Click += (_, _) => Carregar();
             btnREntrada.Click += (_, _) => { using var tela = new frmRegistrarEntrada(_usuarioId); if (tela.ShowDialog(FindForm()) == DialogResult.OK) Carregar(); };
             dgvPresentes.CellContentClick += RegistrarSaida;
+            dgvPresentes.RowPrePaint += DestacarVisitaAnterior;
+            txtPesquisa.KeyDown += (_, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Carregar(); } };
         }
         public ucRecepcao(uint usuarioId) : this() => _usuarioId = usuarioId;
 
@@ -29,7 +31,8 @@ namespace KBJK_Control.Telas.Recepcao
             {
                 var dados = _repository.Listar(txtPesquisa.Text, situacao: "EM ANDAMENTO");
                 dgvPresentes.DataSource = dados;
-                lblTotalPresentes.Text = $"Visitantes presentes: {dados.Rows.Count}";
+                int anteriores = dados.AsEnumerable().Count(linha => linha.Field<DateTime>("data_entrada").Date < DateTime.Today);
+                lblTotalPresentes.Text = $"Visitantes presentes: {dados.Rows.Count}" + (anteriores > 0 ? $"  •  {anteriores} com entrada em dias anteriores" : "");
             }
             catch (MySqlConnector.MySqlException)
             {
@@ -37,6 +40,13 @@ namespace KBJK_Control.Telas.Recepcao
                 lblTotalPresentes.Text = "Não foi possível consultar os presentes.";
                 MessageBox.Show("Não foi possível consultar as visitas. Verifique a conexão com o banco.", "Recepção", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+        private void DestacarVisitaAnterior(object? sender, DataGridViewRowPrePaintEventArgs e)
+        {
+            if (e.RowIndex < 0 || dgvPresentes.Rows[e.RowIndex].DataBoundItem is not DataRowView linha) return;
+            bool anterior = linha["data_entrada"] is DateTime entrada && entrada.Date < DateTime.Today;
+            dgvPresentes.Rows[e.RowIndex].DefaultCellStyle.BackColor = anterior ? Color.FromArgb(255, 246, 222) : Color.White;
+            dgvPresentes.Rows[e.RowIndex].HeaderCell.ToolTipText = anterior ? "Visita aberta desde um dia anterior" : "";
         }
         private void RegistrarSaida(object? sender, DataGridViewCellEventArgs e)
         {

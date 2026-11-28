@@ -7,6 +7,8 @@ namespace KBJK_Control.Telas.Historico
     public partial class ucHistorico : UserControl
     {
         private readonly VisitaRepository _repository = new();
+        private bool _atualizandoFiltros;
+        private readonly uint _usuarioId;
         public ucHistorico()
         {
             InitializeComponent();
@@ -26,9 +28,11 @@ namespace KBJK_Control.Telas.Historico
             colSituacao.DataPropertyName = "situacao";
             cmbSituacaoHistorico.SelectedIndex = 0;
             dtpDataInicial.Value = DateTime.Today.AddDays(-30);
-            Load += (_, _) => { if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime) Carregar(); };
+            Load += (_, _) => { if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime) { ConfigurarEdicao(); Carregar(); } };
             btnFiltrarHistorico.Click += (_, _) => Carregar();
             btnLimparFiltros.Click += LimparFiltros;
+            btnExportarHistorico.Click += ExportarHistorico;
+            btnEditarVisita.Click += EditarVisita;
             txtPesquisaHistorico.KeyDown += (_, e) =>
             {
                 if (e.KeyCode != Keys.Enter) return;
@@ -43,29 +47,83 @@ namespace KBJK_Control.Telas.Historico
             HandleCreated += (_, _) => AplicarBordasArredondadas();
         }
 
+        public ucHistorico(uint usuarioId) : this() => _usuarioId = usuarioId;
+
+        private void ConfigurarEdicao()
+        {
+            try { btnEditarVisita.Visible = _usuarioId != 0 && new UsuarioRepository().EhAdministrador(_usuarioId); }
+            catch (MySqlConnector.MySqlException) { btnEditarVisita.Visible = false; }
+        }
+
+        private void EditarVisita(object? sender, EventArgs e)
+        {
+            if (dgvHistorico.CurrentRow?.DataBoundItem is not DataRowView linha) { MessageBox.Show("Selecione uma visita."); return; }
+            using var tela = new FrmEditarVisita(_usuarioId, Convert.ToUInt32(linha["visita_id"]), Convert.ToString(linha["empresa_origem"]) ?? "", Convert.ToString(linha["destino"]) ?? "", Convert.ToString(linha["observacoes"]) ?? "");
+            if (tela.ShowDialog(FindForm()) == DialogResult.OK) Carregar();
+        }
+
+        private void ExportarHistorico(object? sender, EventArgs e)
+        {
+            if (dgvHistorico.DataSource is not DataTable dados || dados.Rows.Count == 0)
+            {
+                MessageBox.Show("Não há visitas para exportar com os filtros atuais.", "Exportar histórico", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            using var dialogo = new SaveFileDialog { Filter = "Arquivo CSV (*.csv)|*.csv", FileName = "historico-visitas.csv", AddExtension = true, DefaultExt = "csv" };
+            if (dialogo.ShowDialog(FindForm()) != DialogResult.OK) return;
+            string[] campos = { "visitante", "documento", "empresa_origem", "destino", "data_entrada", "data_saida", "situacao", "motivo_visita", "observacoes" };
+            try
+            {
+                using var arquivo = new System.IO.StreamWriter(dialogo.FileName, false, new System.Text.UTF8Encoding(true));
+                arquivo.WriteLine(string.Join(";", campos.Select(CampoCsv)));
+                foreach (DataRow linha in dados.Rows)
+                    arquivo.WriteLine(string.Join(";", campos.Select(c => CampoCsv(Convert.ToString(linha[c]) ?? ""))));
+                MessageBox.Show("Histórico exportado com sucesso.", "Exportar histórico", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                MessageBox.Show("Não foi possível salvar o arquivo. Verifique o local e tente novamente.", "Exportar histórico", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static string CampoCsv(string valor)
+        {
+            if (valor.TrimStart().StartsWith('=') || valor.TrimStart().StartsWith('+') || valor.TrimStart().StartsWith('-') || valor.TrimStart().StartsWith('@'))
+                valor = "'" + valor;
+            return "\"" + valor.Replace("\"", "\"\"") + "\"";
+        }
+
         private void LimparFiltros(object? sender, EventArgs e)
         {
-            txtPesquisaHistorico.Clear();
-            dtpDataInicial.Value = DateTime.Today.AddDays(-30);
-            dtpDataFinal.Value = DateTime.Today;
-            cmbSituacaoHistorico.SelectedIndex = 0;
+            _atualizandoFiltros = true;
+            try
+            {
+                txtPesquisaHistorico.Clear();
+                dtpDataInicial.Value = DateTime.Today.AddDays(-30);
+                dtpDataFinal.Value = DateTime.Today;
+                cmbSituacaoHistorico.SelectedIndex = 0;
+            }
+            finally { _atualizandoFiltros = false; }
             Carregar();
         }
 
         private void AtualizarFiltroAutomatico()
         {
-            if (IsHandleCreated)
+            if (IsHandleCreated && !_atualizandoFiltros && dtpDataInicial.Value.Date <= dtpDataFinal.Value.Date)
                 Carregar();
         }
 
         private void AplicarBordasArredondadas()
         {
+            if (tlpFiltrosHistorico.ClientSize.Width < 24 || tlpFiltrosHistorico.ClientSize.Height < 24) return;
+            Region? anterior = tlpFiltrosHistorico.Region;
             tlpFiltrosHistorico.Region = CriarRegiaoArredondada(tlpFiltrosHistorico.ClientRectangle, 12);
+            anterior?.Dispose();
         }
 
         private void DesenharSituacao(object? sender, DataGridViewCellPaintingEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex != colSituacao.Index)
+            if (e.RowIndex < 0 || e.ColumnIndex != colSituacao.Index || e.CellStyle?.Font is null || e.Graphics is null)
                 return;
 
             e.Paint(e.CellBounds, DataGridViewPaintParts.All & ~DataGridViewPaintParts.ContentForeground);
@@ -77,8 +135,11 @@ namespace KBJK_Control.Telas.Historico
             Rectangle selo = new Rectangle(e.CellBounds.X + 10, e.CellBounds.Y + Math.Max(4, (e.CellBounds.Height - 26) / 2), tamanho.Width + 16, 26);
             using GraphicsPath caminho = CriarCaminhoArredondado(selo, 13);
             using SolidBrush pincel = new SolidBrush(fundo);
+            GraphicsState estado = e.Graphics.Save();
+            e.Graphics.SetClip(e.CellBounds);
             e.Graphics.FillPath(pincel, caminho);
             TextRenderer.DrawText(e.Graphics, texto, e.CellStyle.Font, new Point(selo.X + 8, selo.Y + 5), fonte);
+            e.Graphics.Restore(estado);
             e.Handled = true;
         }
 

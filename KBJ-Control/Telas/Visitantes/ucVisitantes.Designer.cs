@@ -1,4 +1,4 @@
-﻿namespace KBJK_Control.Telas.Visitantes
+namespace KBJK_Control.Telas.Visitantes
 {
     partial class ucVisitantes
     {
@@ -32,6 +32,8 @@
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             tlpVisitantes = new TableLayoutPanel();
             pnlCabecalhoVisitantes = new Panel();
+            btnEditarVisitante = new Button();
+            lblTituloVisitantes = new Label();
             lblTituloVisitantes = new Label();
             lblDescricaoVisitantes = new Label();
             pnlPesquisaVisitantes = new Panel();
@@ -75,6 +77,11 @@
             // 
             // pnlCabecalhoVisitantes
             // 
+            // pnlCabecalhoVisitantes
+            // 
+            pnlCabecalhoVisitantes.Controls.Add(btnEditarVisitante);
+            pnlCabecalhoVisitantes.Controls.Add(lblTituloVisitantes);
+            pnlCabecalhoVisitantes.Controls.Add(lblDescricaoVisitantes);
             pnlCabecalhoVisitantes.Controls.Add(lblTituloVisitantes);
             pnlCabecalhoVisitantes.Controls.Add(lblDescricaoVisitantes);
             pnlCabecalhoVisitantes.Dock = DockStyle.Fill;
@@ -84,7 +91,19 @@
             pnlCabecalhoVisitantes.Padding = new Padding(24);
             pnlCabecalhoVisitantes.Size = new Size(952, 72);
             pnlCabecalhoVisitantes.TabIndex = 0;
+            // btnEditarVisitante
+            btnEditarVisitante.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnEditarVisitante.BackColor = Color.White;
+            btnEditarVisitante.FlatStyle = FlatStyle.Flat;
+            btnEditarVisitante.FlatAppearance.BorderColor = Color.FromArgb(212, 217, 223);
+            btnEditarVisitante.Location = new Point(598, 14);
+            btnEditarVisitante.Name = "btnEditarVisitante";
+            btnEditarVisitante.Size = new Size(145, 40);
+            btnEditarVisitante.Text = "Editar cadastro";
+            btnEditarVisitante.UseVisualStyleBackColor = false;
+            btnEditarVisitante.Visible = false;
             // 
+
             // lblTituloVisitantes
             // 
             lblTituloVisitantes.AutoSize = true;
@@ -136,9 +155,9 @@
             // 
             // btnPesquisarVisitantes
             // 
-            btnPesquisarVisitantes.BackColor = Color.FromArgb(212, 165, 30);
+            btnPesquisarVisitantes.BackColor = Color.FromArgb(232, 185, 63);
             btnPesquisarVisitantes.Cursor = Cursors.Hand;
-            btnPesquisarVisitantes.FlatAppearance.BorderColor = Color.FromArgb(212, 165, 30);
+            btnPesquisarVisitantes.FlatAppearance.BorderColor = Color.FromArgb(232, 185, 63);
             btnPesquisarVisitantes.FlatStyle = FlatStyle.Flat;
             btnPesquisarVisitantes.ForeColor = Color.FromArgb(48, 55, 65);
             btnPesquisarVisitantes.Location = new Point(362, 0);
@@ -155,9 +174,8 @@
             txtPesquisaVisitantes.ForeColor = Color.FromArgb(48, 55, 65);
             txtPesquisaVisitantes.Location = new Point(0, 12);
             txtPesquisaVisitantes.Name = "txtPesquisaVisitantes";
-            txtPesquisaVisitantes.PlaceholderText = "Pesquise por nome ou documento";
-            txtPesquisaVisitantes.Size = new Size(340, 25);
-            txtPesquisaVisitantes.TabIndex = 0;
+            txtPesquisaVisitantes.PlaceholderText = "Nome, documento, empresa ou destino";
+            txtPesquisaVisitantes.Size = new Size(340, 30);
             // 
             // pnlTabelaCadastros
             // 
@@ -266,7 +284,7 @@
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            BackColor = Color.FromArgb(244, 245, 247);
+            BackColor = Color.FromArgb(243, 246, 250);
             Controls.Add(tlpVisitantes);
             Font = new Font("Segoe UI", 10F);
             Name = "ucVisitantes";
@@ -287,6 +305,7 @@
         private TableLayoutPanel tlpVisitantes;
         private Panel pnlCabecalhoVisitantes;
         private Button btnCadastrarVisitante;
+        private Button btnEditarVisitante;
         private Label lblTituloVisitantes;
         private Label lblDescricaoVisitantes;
         private Panel pnlPesquisaVisitantes;

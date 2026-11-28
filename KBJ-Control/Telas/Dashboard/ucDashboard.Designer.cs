@@ -1,4 +1,4 @@
-﻿namespace KBJK_Control.Telas.Dashboard
+namespace KBJK_Control.Telas.Dashboard
 {
     partial class ucDashboard
     {
@@ -121,7 +121,7 @@
             // btnRegistrarEntrada
             // 
             btnRegistrarEntrada.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnRegistrarEntrada.BackColor = Color.FromArgb(212, 165, 30);
+            btnRegistrarEntrada.BackColor = Color.FromArgb(232, 185, 63);
             btnRegistrarEntrada.Cursor = Cursors.Hand;
             btnRegistrarEntrada.FlatAppearance.BorderSize = 0;
             btnRegistrarEntrada.FlatStyle = FlatStyle.Flat;
@@ -156,13 +156,15 @@
             // 
             // tlpIndicadores
             // 
-            tlpIndicadores.ColumnCount = 3;
-            tlpIndicadores.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33333F));
-            tlpIndicadores.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33333F));
-            tlpIndicadores.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33333F));
+            tlpIndicadores.ColumnCount = 4;
+            tlpIndicadores.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tlpIndicadores.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tlpIndicadores.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tlpIndicadores.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             tlpIndicadores.Controls.Add(pnlPresentes, 0, 0);
             tlpIndicadores.Controls.Add(pnlEntradas, 1, 0);
-            tlpIndicadores.Controls.Add(pnlCadastros, 2, 0);
+            tlpIndicadores.Controls.Add(pnlSaidas, 2, 0);
+            tlpIndicadores.Controls.Add(pnlCadastros, 3, 0);
             tlpIndicadores.Dock = DockStyle.Fill;
             tlpIndicadores.Location = new Point(24, 104);
             tlpIndicadores.Margin = new Padding(0, 0, 0, 16);
@@ -244,7 +246,7 @@
             // pnlSaidas
             // 
             pnlSaidas.BackColor = Color.White;
-            pnlSaidas.BorderStyle = BorderStyle.FixedSingle;
+            pnlSaidas.BorderStyle = BorderStyle.None;
             pnlSaidas.Controls.Add(lblTituloSaidas);
             pnlSaidas.Controls.Add(lblTotalSaidas);
             pnlSaidas.Dock = DockStyle.Fill;
@@ -441,7 +443,7 @@
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            BackColor = Color.FromArgb(244, 245, 247);
+            BackColor = Color.FromArgb(243, 246, 250);
             Controls.Add(tlpDashboard);
             Font = new Font("Segoe UI", 10F);
             Margin = new Padding(0);

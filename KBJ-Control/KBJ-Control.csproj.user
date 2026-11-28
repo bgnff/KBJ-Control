@@ -10,6 +10,15 @@
     <Compile Update="Controles\TabelaArredondada.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Update="Telas\Administracao\FrmAuditoria.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Telas\Administracao\FrmPerfis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Telas\Historico\FrmEditarVisita.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Telas\Tela CadastrarVisitante\FrmCadastrarVisitante.cs">
       <SubType>Form</SubType>
     </Compile>
