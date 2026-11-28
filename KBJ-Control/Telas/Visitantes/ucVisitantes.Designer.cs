@@ -32,11 +32,12 @@ namespace KBJK_Control.Telas.Visitantes
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             tlpVisitantes = new TableLayoutPanel();
             pnlCabecalhoVisitantes = new Panel();
-            btnCadastrarVisitante = new Button();
             btnEditarVisitante = new Button();
+            lblTituloVisitantes = new Label();
             lblTituloVisitantes = new Label();
             lblDescricaoVisitantes = new Label();
             pnlPesquisaVisitantes = new Panel();
+            btnCadastrarVisitante = new Button();
             btnPesquisarVisitantes = new Button();
             txtPesquisaVisitantes = new TextBox();
             pnlTabelaCadastros = new KBJK_Control.Controles.TabelaArredondada();
@@ -76,8 +77,11 @@ namespace KBJK_Control.Telas.Visitantes
             // 
             // pnlCabecalhoVisitantes
             // 
-            pnlCabecalhoVisitantes.Controls.Add(btnCadastrarVisitante);
+            // pnlCabecalhoVisitantes
+            // 
             pnlCabecalhoVisitantes.Controls.Add(btnEditarVisitante);
+            pnlCabecalhoVisitantes.Controls.Add(lblTituloVisitantes);
+            pnlCabecalhoVisitantes.Controls.Add(lblDescricaoVisitantes);
             pnlCabecalhoVisitantes.Controls.Add(lblTituloVisitantes);
             pnlCabecalhoVisitantes.Controls.Add(lblDescricaoVisitantes);
             pnlCabecalhoVisitantes.Dock = DockStyle.Fill;
@@ -99,21 +103,7 @@ namespace KBJK_Control.Telas.Visitantes
             btnEditarVisitante.UseVisualStyleBackColor = false;
             btnEditarVisitante.Visible = false;
             // 
-            // btnCadastrarVisitante
-            // 
-            btnCadastrarVisitante.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnCadastrarVisitante.BackColor = Color.FromArgb(232, 185, 63);
-            btnCadastrarVisitante.Cursor = Cursors.Hand;
-            btnCadastrarVisitante.FlatAppearance.BorderSize = 0;
-            btnCadastrarVisitante.FlatStyle = FlatStyle.Flat;
-            btnCadastrarVisitante.ForeColor = Color.Black;
-            btnCadastrarVisitante.Location = new Point(754, 14);
-            btnCadastrarVisitante.Name = "btnCadastrarVisitante";
-            btnCadastrarVisitante.Size = new Size(180, 40);
-            btnCadastrarVisitante.TabIndex = 2;
-            btnCadastrarVisitante.Text = "Cadastrar visitante";
-            btnCadastrarVisitante.UseVisualStyleBackColor = false;
-            // 
+
             // lblTituloVisitantes
             // 
             lblTituloVisitantes.AutoSize = true;
@@ -121,7 +111,7 @@ namespace KBJK_Control.Telas.Visitantes
             lblTituloVisitantes.ForeColor = Color.FromArgb(48, 55, 65);
             lblTituloVisitantes.Location = new Point(0, 0);
             lblTituloVisitantes.Name = "lblTituloVisitantes";
-            lblTituloVisitantes.Size = new Size(176, 46);
+            lblTituloVisitantes.Size = new Size(143, 37);
             lblTituloVisitantes.TabIndex = 0;
             lblTituloVisitantes.Text = "Visitantes";
             // 
@@ -131,12 +121,13 @@ namespace KBJK_Control.Telas.Visitantes
             lblDescricaoVisitantes.ForeColor = Color.FromArgb(101, 112, 124);
             lblDescricaoVisitantes.Location = new Point(0, 42);
             lblDescricaoVisitantes.Name = "lblDescricaoVisitantes";
-            lblDescricaoVisitantes.Size = new Size(354, 23);
+            lblDescricaoVisitantes.Size = new Size(285, 19);
             lblDescricaoVisitantes.TabIndex = 1;
             lblDescricaoVisitantes.Text = "Consulte e gerencie os visitantes cadastrados";
             // 
             // pnlPesquisaVisitantes
             // 
+            pnlPesquisaVisitantes.Controls.Add(btnCadastrarVisitante);
             pnlPesquisaVisitantes.Controls.Add(btnPesquisarVisitantes);
             pnlPesquisaVisitantes.Controls.Add(txtPesquisaVisitantes);
             pnlPesquisaVisitantes.Dock = DockStyle.Fill;
@@ -146,6 +137,22 @@ namespace KBJK_Control.Telas.Visitantes
             pnlPesquisaVisitantes.Size = new Size(952, 64);
             pnlPesquisaVisitantes.TabIndex = 1;
             // 
+            // btnCadastrarVisitante
+            // 
+            btnCadastrarVisitante.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnCadastrarVisitante.BackColor = Color.FromArgb(212, 165, 30);
+            btnCadastrarVisitante.Cursor = Cursors.Hand;
+            btnCadastrarVisitante.FlatAppearance.BorderSize = 0;
+            btnCadastrarVisitante.FlatStyle = FlatStyle.Flat;
+            btnCadastrarVisitante.ForeColor = Color.Black;
+            btnCadastrarVisitante.Location = new Point(756, 0);
+            btnCadastrarVisitante.Name = "btnCadastrarVisitante";
+            btnCadastrarVisitante.Size = new Size(160, 42);
+            btnCadastrarVisitante.TabIndex = 2;
+            btnCadastrarVisitante.Text = "Cadastrar visitante";
+            btnCadastrarVisitante.UseVisualStyleBackColor = false;
+            btnCadastrarVisitante.Click += btnCadastrarVisitante_Click_1;
+            // 
             // btnPesquisarVisitantes
             // 
             btnPesquisarVisitantes.BackColor = Color.FromArgb(232, 185, 63);
@@ -153,9 +160,9 @@ namespace KBJK_Control.Telas.Visitantes
             btnPesquisarVisitantes.FlatAppearance.BorderColor = Color.FromArgb(232, 185, 63);
             btnPesquisarVisitantes.FlatStyle = FlatStyle.Flat;
             btnPesquisarVisitantes.ForeColor = Color.FromArgb(48, 55, 65);
-            btnPesquisarVisitantes.Location = new Point(362, 3);
+            btnPesquisarVisitantes.Location = new Point(362, 0);
             btnPesquisarVisitantes.Name = "btnPesquisarVisitantes";
-            btnPesquisarVisitantes.Size = new Size(110, 39);
+            btnPesquisarVisitantes.Size = new Size(110, 42);
             btnPesquisarVisitantes.TabIndex = 1;
             btnPesquisarVisitantes.Text = "Pesquisar";
             btnPesquisarVisitantes.UseVisualStyleBackColor = false;
@@ -169,7 +176,6 @@ namespace KBJK_Control.Telas.Visitantes
             txtPesquisaVisitantes.Name = "txtPesquisaVisitantes";
             txtPesquisaVisitantes.PlaceholderText = "Nome, documento, empresa ou destino";
             txtPesquisaVisitantes.Size = new Size(340, 30);
-            txtPesquisaVisitantes.TabIndex = 0;
             // 
             // pnlTabelaCadastros
             // 
@@ -266,10 +272,10 @@ namespace KBJK_Control.Telas.Visitantes
             lblTotalVisitantes.Anchor = AnchorStyles.Left;
             lblTotalVisitantes.AutoSize = true;
             lblTotalVisitantes.ForeColor = Color.FromArgb(101, 112, 124);
-            lblTotalVisitantes.Location = new Point(24, 646);
+            lblTotalVisitantes.Location = new Point(24, 648);
             lblTotalVisitantes.Margin = new Padding(0);
             lblTotalVisitantes.Name = "lblTotalVisitantes";
-            lblTotalVisitantes.Size = new Size(197, 23);
+            lblTotalVisitantes.Size = new Size(160, 19);
             lblTotalVisitantes.TabIndex = 3;
             lblTotalVisitantes.Text = "Visitantes cadastrados: 0";
             // 

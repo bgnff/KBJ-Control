@@ -31,7 +31,7 @@ namespace KBJK_Control.Telas.Principal
             InitializeComponent();
             Icon = IconeAplicacao.Criar();
 
-            ConfigurarIcones();
+           
             CarregarPerfilUsuario();
             ConfigurarAcessoAdministrativo();
             AnimacaoUI.AnimarAbertura(this);
@@ -107,6 +107,8 @@ namespace KBJK_Control.Telas.Principal
 
                 Image novaImagem = (Image)gerador.Image.Clone();
                 Image? imagemAnterior = botao.Image;
+               
+
 
                 botao.Image = novaImagem;
                 imagemAnterior?.Dispose();
